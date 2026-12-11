@@ -340,6 +340,7 @@
       <nav class="links" id="links" aria-label="Main">
         <a href="#about" data-sec="about" id="navAbout" hidden><span class="en">About</span><span class="ru">Обо мне</span></a>
         <a href="#mun" data-sec="mun"><span class="en">Model UN</span><span class="ru">Модели ООН</span></a>
+        <a href="#un" data-sec="un"><span class="en">UN engagement</span><span class="ru">Работа с ООН</span></a>
         <a href="#work" data-sec="work"><span class="en">Research</span><span class="ru">Исследования</span></a>
         <a href="#contact" data-sec="contact" id="navContact"><span class="en">Contact</span><span class="ru">Контакты</span></a>
       </nav>
@@ -386,7 +387,6 @@
     <div class="roles">
       <div class="role rv"><small><span class="en">Organizer</span><span class="ru">Организатор</span></small><b><span class="en">Letovo School Model UN</span><span class="ru">Модель ООН школы «Летово»</span></b></div>
       <div class="role rv" style="--d:.08s"><small><span class="en">Chair</span><span class="ru">Президент</span></small><b><span class="en">Historical Human Rights Council, Letovo School Model UN</span><span class="ru">Исторический СПЧ, Модель ООН школы «Летово»</span></b></div>
-      <div class="role rv" style="--d:.16s"><small><span class="en">Youth advisor</span><span class="ru">Молодёжный советник</span></small><b><span class="en">UN Major Group for Children and Youth consultations on the draft UN convention on the protection of persons in the event of disasters</span><span class="ru">Консультации Основной группы ООН по делам детей и молодёжи по проекту конвенции ООН о защите людей в случае бедствий</span></b><small><span class="en">Submitted proposals for the youth input on the text</span><span class="ru">Подал предложения в молодёжный вклад в текст</span></small></div>
     </div>
     <ol class="confs" reversed>
       <li class="conf upcoming rv"><span class="country"><span class="en">China</span><span class="ru">Китай</span></span><span class="body"><span class="en">Security Council</span><span class="ru">Совет Безопасности</span></span><span class="where"><span class="en">HSEMUN-27, HSE University, March 1 to 6, 2027</span><span class="ru">HSEMUN-27, НИУ ВШЭ, 1–6 марта 2027</span></span><span class="mark next"><span class="en">Upcoming</span><span class="ru">Впереди</span></span></li>
@@ -396,6 +396,15 @@
       <li class="conf rv"><span class="country"><span class="en">USA</span><span class="ru">США</span></span><span class="body"><span class="en">General Assembly</span><span class="ru">Генеральная Ассамблея</span></span><span class="where"><span class="en">Letovo Model UN, session III</span><span class="ru">Модель ООН «Летово», III сессия</span></span><span></span></li>
       <li class="conf rv"><span class="country"><span class="en">Japan</span><span class="ru">Япония</span></span><span class="body"><span class="en">General Assembly</span><span class="ru">Генеральная Ассамблея</span></span><span class="where"><span class="en">Letovo Model UN, session II</span><span class="ru">Модель ООН «Летово», II сессия</span></span><span></span></li>
       <li class="conf rv"><span class="country"><span class="en">China</span><span class="ru">Китай</span></span><span class="body"><span class="en">Human Rights Council</span><span class="ru">Совет по правам человека</span></span><span class="where"><span class="en">Letovo Model UN, session I</span><span class="ru">Модель ООН «Летово», I сессия</span></span><span></span></li>
+    </ol>
+  </section>
+
+  <section class="sec in" id="un">
+    <div class="sec-head">
+      <h2 class="title rv"><span class="en">UN engagement</span><span class="ru">Работа с ООН</span></h2>
+    </div>
+    <ol class="confs">
+      <li class="conf rv"><span class="country"><span class="en">Youth advisor</span><span class="ru">Молодёжный советник</span></span><span class="body"><span class="en">UN Major Group for Children and Youth consultations on the draft UN convention on the protection of persons in the event of disasters</span><span class="ru">Консультации Основной группы ООН по делам детей и молодёжи по проекту конвенции ООН о защите людей в случае бедствий</span></span><span class="where"><span class="en">Submitted proposals for the youth input on the text</span><span class="ru">Подал предложения в молодёжный вклад в текст</span></span><span></span></li>
     </ol>
   </section>
 
@@ -1061,7 +1070,7 @@
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.dataset.sec === e.target.id); }); });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['about', 'mun', 'work', 'contact'].forEach(function (id) { var x = doc.getElementById(id); if (x) so.observe(x); });
+    ['about', 'mun', 'un', 'work', 'contact'].forEach(function (id) { var x = doc.getElementById(id); if (x) so.observe(x); });
   }
 
   // три вида: главная и две статьи, через #hash, смена с мягким переходом
