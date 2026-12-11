@@ -1,0 +1,1103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Makar Ivlev</title>
+<meta name="description" content="Makar Ivlev. International relations, international law and the UN system: Model UN, research and writing.">
+<script>
+  // язык до первой отрисовки: английский по умолчанию
+  (function () {
+    var r = document.documentElement; r.setAttribute('data-lang', 'en'); r.lang = 'en'; r.classList.add('js');
+    try { var l = localStorage.getItem('lang'); if (l === 'ru' || l === 'en') { r.setAttribute('data-lang', l); r.lang = l; } } catch (e) {}
+    // тема: светлая по умолчанию, тёмная только если её выбрали переключателем
+    try { if (localStorage.getItem('theme') === 'dark') r.setAttribute('data-site-theme', 'dark'); } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  /* Простой светлый лист: крупное имя, фото, списки вместо карточек. Один синий акцент, всё движение мягкое и медленное. */
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --fg: #0f1218;
+    --muted: #586070;
+    --line: #dde1e7;
+    --accent: #2948d6;
+    --accent-ink: #ffffff;
+    --soft: #e9edfb;
+    --accent-bg: #2948d6;
+    --accent-bg-ink: #ffffff;
+    --sans: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --cjk: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --nav-h: 64px;
+    --out: cubic-bezier(0.16, 1, 0.3, 1);
+    --io: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  :root[data-site-theme="dark"] { --bg: #0e1014; --surface: #161920; --fg: #eef0f4; --muted: #a2a9b6; --line: #262a33; --accent: #8fa2ff; --accent-ink: #0e1014; --soft: #1b2033; color-scheme: dark; }
+
+  html[data-lang="en"] .ru { display: none !important; }
+  html[data-lang="ru"] .en { display: none !important; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); overflow-x: clip; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .in { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+  body:not([data-view="home"]) #home { display: none; }
+  body[data-view="home"] .paper-view, body[data-view="keju"] #cosmo-view, body[data-view="cosmo"] #keju-view { display: none; }
+
+  /* шапка: прячется при прокрутке вниз, возвращается при прокрутке вверх */
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; transition: transform .6s var(--out), background .3s, box-shadow .3s; }
+  .top.hide { transform: translateY(-110%); }
+  .top.solid { background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .top .in { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+  .top-r { display: flex; align-items: center; gap: 6px; }
+  .links { display: flex; align-items: center; gap: 2px; }
+  .links a { position: relative; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--muted); padding: 10px 14px; border-radius: 999px; transition: color .25s; }
+  .links a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--out); }
+  .links a:hover { color: var(--fg); }
+  .links a:hover::after, .links a.active::after { transform: scaleX(1); transform-origin: left; }
+  .links a.active { color: var(--fg); }
+  .lang, .menu { font: inherit; font-size: 14px; font-weight: 600; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer; transition: border-color .25s, transform .5s var(--out); }
+  .lang:hover, .menu:hover { border-color: var(--fg); }
+  .menu { display: none; }
+  .theme { position: relative; width: 44px; height: 44px; display: grid; place-items: center; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; overflow: hidden; transition: border-color .25s; }
+  .theme:hover { border-color: var(--fg); }
+  .theme svg { grid-area: 1 / 1; transition: transform .7s var(--out), opacity .4s; }
+  .theme .moon { transform: translateY(120%) rotate(-40deg); opacity: 0; }
+  [data-site-theme="dark"] .theme .sun { transform: translateY(-120%) rotate(60deg); opacity: 0; }
+  [data-site-theme="dark"] .theme .moon { transform: none; opacity: 1; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* кнопки */
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 13px 24px; font-size: 16px; font-weight: 600; text-decoration: none; border-radius: 999px; overflow: hidden; isolation: isolate; transition: color .45s var(--out), transform .6s var(--out), box-shadow .45s; }
+  .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; transform: translateY(101%); transition: transform .6s var(--out); }
+  .btn svg { transition: transform .6s var(--out); }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn:active { transform: scale(.97); }
+  .btn.fill { background: var(--accent-bg); color: var(--accent-bg-ink); box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--accent-bg) 80%, transparent); }
+  .btn.fill::before { background: var(--fg); }
+  .btn.fill:hover { color: var(--bg); }
+  .btn.ghost { color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.ghost::before { background: var(--fg); }
+  .btn.ghost:hover { color: var(--bg); box-shadow: inset 0 0 0 1.5px var(--fg); }
+  .btn:hover::before { transform: none; }
+
+  /* первый экран */
+  .hero { padding-block: clamp(28px, 6vw, 72px) 0; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: end; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 500; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .status.school { padding: 9px 14px; text-decoration: none; color: var(--fg); transition: border-color .3s; }
+  .status.school:hover { border-color: var(--accent); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #1fae63; box-shadow: 0 0 0 3px rgba(31, 174, 99, .18); }
+  .hero h1 { margin: 22px 0 0; font-size: clamp(60px, 10.5vw, 136px); line-height: .9; font-weight: 800; letter-spacing: -0.04em; }
+  .hero h1 .w { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+  .hero h1 .ch { display: inline-block; }
+  .lede { margin: 26px 0 0; max-width: 30em; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  .lede b { color: var(--fg); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .portrait { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--soft); max-width: 420px; justify-self: end; width: 100%; }
+  .portrait img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 30%; scale: 1.14; transform-origin: 50% 32%; will-change: transform; }
+
+  /* бегущая строка с темами */
+  .ticker { margin-top: clamp(48px, 7vw, 88px); border-block: 1px solid var(--line); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .ticker-track { display: flex; width: max-content; animation: tick 46s linear infinite; }
+  .ticker span { display: inline-flex; align-items: center; gap: 28px; padding: 18px 28px 18px 0; font-size: clamp(18px, 2vw, 24px); font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+  .ticker span::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* секции */
+  .sec { padding-block: clamp(72px, 10vw, 136px) 0; scroll-margin-top: 12px; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px clamp(24px, 6vw, 80px); align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  h2.title { margin: 0; font-size: clamp(40px, 6vw, 76px); line-height: .95; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 32em; font-size: clamp(16.5px, 1.4vw, 18px); }
+
+  /* цифры */
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(56px, 8vw, 96px); }
+  .fact { display: block; text-decoration: none; color: inherit; transition: border-color .4s; padding: 22px 24px 4px 0; border-top: 1.5px solid var(--fg); }
+  .fact + .fact { padding-left: 24px; }
+  .fact b { display: flex !important; align-items: center; gap: 10px; }
+  .fact b svg { flex: none; color: var(--accent); opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .6s var(--out); }
+  .fact:hover { border-color: var(--accent); }
+  .fact:hover b svg { opacity: 1; transform: none; }
+  .fact > span { display: block; margin-top: 6px; color: var(--muted); font-size: 15.5px; line-height: 1.45; max-width: 22em; }
+  .fact b { display: block; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+  /* Модели ООН */
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(24px, 5vw, 64px); margin-bottom: clamp(36px, 5vw, 56px); }
+  .role { display: grid; gap: 4px; align-content: start; padding: 0 8px; }
+  .role small { color: var(--muted); font-size: 15px; font-weight: 500; }
+  .role b { display: block; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+  .confs { list-style: none; margin: 0; padding: 0; }
+  .conf { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr) 132px; gap: 8px 24px; align-items: center; padding: 22px 8px; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); isolation: isolate; }
+  .conf .country { font-size: clamp(24px, 2.7vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .conf:first-child { border-top: 0; padding-top: 4px; }
+  .conf .body { font-weight: 500; line-height: 1.35; }
+  .conf .where { color: var(--muted); font-size: 15.5px; line-height: 1.4; }
+  .conf .mark { justify-self: end; font-size: 13.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+  .mark.award { background: var(--accent-bg); color: var(--accent-bg-ink); }
+  .mark.next { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+
+  /* работы */
+  .feature { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 64px); align-items: end; padding: clamp(28px, 4.5vw, 56px); border-radius: 28px; background: var(--accent-bg); color: var(--accent-bg-ink); text-decoration: none; overflow: hidden; isolation: isolate; transition: transform .7s var(--out); }
+  .feature::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 20%), rgba(255, 255, 255, .22), transparent 60%); opacity: 0; transition: opacity .5s; }
+  .feature:hover::before { opacity: 1; }
+  .feature:hover { transform: translateY(-4px); }
+  .feature .meta { margin-top: 14px; font-size: 15px; font-weight: 500; opacity: .85; }
+  .feature h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+  .feature p { margin: 0; text-wrap: pretty; font-size: clamp(16.5px, 1.5vw, 18.5px); line-height: 1.55; opacity: .92; }
+  .feature .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-weight: 600; }
+  .feature .go svg { transition: transform .6s var(--out); }
+  .feature:hover .go svg { transform: translateX(6px); }
+  .docs { margin-top: 10px; }
+  .doc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: center; padding: 26px 8px; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .doc h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 2.5vw, 29px); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; transition: transform .6s var(--out); }
+  .doc .meta { grid-column: 1; color: var(--muted); font-size: 15px; }
+  .doc .state { grid-column: 2; grid-row: 1 / span 2; font-size: 14.5px; font-weight: 600; text-align: right; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
+  .doc.live .state { color: var(--accent); }
+  .doc.live:hover h3 { transform: translateX(10px); }
+  .doc.live .state svg { transition: transform .6s var(--out); }
+  .doc.live:hover .state svg { transform: translateX(5px); }
+  .doc.soon h3, .doc.soon .state { color: var(--muted); }
+
+  /* о себе и контакты (появляются, когда заполнены) */
+  .sec-head:has(.about-text) { align-items: start; }
+  .sec-head .about-text p + p { margin-top: .8em; }
+  .lngs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px clamp(24px, 6vw, 80px); margin-top: clamp(28px, 4vw, 48px); }
+  .lngs-h { margin: 0; padding-top: 22px; font-size: clamp(22px, 2.3vw, 28px); font-weight: 700; letter-spacing: -0.02em; }
+  .lng-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--fg); }
+  .lng { display: grid; grid-template-columns: minmax(0, 1fr) auto 5.5em; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .lng-name { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex-wrap: wrap; }
+  .lng-name b { font-size: clamp(18px, 1.8vw, 21px); font-weight: 600; letter-spacing: -0.01em; }
+  .lng-self { color: var(--muted); font-size: 15px; }
+  .lng-self:lang(zh) { font-family: var(--cjk); }
+  .lng-bar { display: flex; gap: 4px; }
+  .lng-bar i { width: 22px; height: 6px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+  .lng-bar i.f::after { content: ""; position: absolute; inset: 0; background: var(--accent); border-radius: inherit; transform-origin: left; }
+  .js .lng .lng-bar i.f::after { transform: scaleX(0); transition: transform .7s var(--out); transition-delay: calc(var(--d, 0s) + .25s + var(--j) * 90ms); }
+  .js .lng.on .lng-bar i.f::after { transform: none; }
+  .edu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .edu-name { font-size: clamp(18px, 1.8vw, 21px); font-weight: 600; letter-spacing: -0.01em; }
+  .edu-when { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .edu-track { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+  .lng-lvl { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: var(--fg); }
+  .sec-head .about-text p { margin: 0; color: var(--fg); font-size: clamp(20px, 2vw, 26px); line-height: 1.5; letter-spacing: -0.01em; max-width: 30em; text-wrap: pretty; }
+  .contacts { display: grid; border-top: 1.5px solid var(--fg); }
+  .ct { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; padding: clamp(22px, 3vw, 34px) 8px; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .ct small { grid-column: 1; color: var(--muted); font-size: 15.5px; font-weight: 500; }
+  .ct > span { grid-column: 1; font-size: clamp(34px, 5.4vw, 68px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; overflow-wrap: anywhere; transition: color .3s, transform .7s var(--out); }
+  .ct svg { grid-column: 2; grid-row: 1 / span 2; width: clamp(28px, 3.4vw, 44px); height: auto; color: var(--accent); transition: transform .7s var(--out); }
+  a.ct:hover > span { color: var(--accent); transform: translateX(8px); }
+  a.ct:hover svg { transform: translate(6px, -6px); }
+
+  /* подвал */
+  .foot { margin-top: clamp(88px, 12vw, 150px); }
+  .foot-big { font-size: clamp(36px, 6vw, 84px); line-height: .9; font-weight: 800; letter-spacing: -0.04em; color: var(--fg); margin: 0; padding-bottom: 6px; white-space: nowrap; overflow: hidden; }
+  .foot-in { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 0 40px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .foot a { text-decoration: none; display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .foot a:hover { color: var(--fg); }
+
+  /* появление при прокрутке: только если скрипт работает, иначе всё видно сразу */
+  .js .rv { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1s var(--out), transform 1.1s var(--out), filter 1s var(--out); transition-delay: var(--d, 0s); }
+  .js .rv.on { opacity: 1; transform: none; filter: none; }
+  .js .hero h1 .ch { transform: translateY(105%); transition: transform 1.1s var(--out); transition-delay: calc(var(--i) * 38ms + .1s); }
+  .js .hero.on h1 .ch { transform: none; }
+  .js .portrait { clip-path: inset(12% 10% 12% 10% round 28px); transition: clip-path 1.4s var(--out) .25s; }
+  .js .portrait.on { clip-path: inset(0 0 0 0 round 28px); }
+
+  /* статьи: обычный белый лист */
+  .paper-view { background: #fff; color: #222; min-height: 100vh; }
+  .paper-view .paper-bar { max-width: 680px; margin: 0 auto; padding: 22px 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: var(--sans); font-size: 14px; }
+  .paper-view .paper-bar a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #555; text-decoration: none; transition: color .2s, gap .4s var(--out); }
+  .paper-view .paper-bar a:hover { color: #000; gap: 12px; }
+  .paper-view .paper-bar small { font-size: 13px; color: #666; }
+  .paper { --body: var(--sans); }
+  .paper { --pink: #161616; --pt: #222; --pm: #666; --pr: #dcdcdc; --pl: #0b4fa8; background: #fff; color: var(--pt); font-family: var(--serif); font-size: 19px; line-height: 1.72; -webkit-font-smoothing: antialiased; color-scheme: light; }
+  .paper *, .paper *::before, .paper *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  .paper [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+  .paper .page { max-width: 680px; margin: 0 auto; padding: 0 24px 56px; }
+  .paper .masthead { padding: 44px 0 26px; margin-bottom: 34px; border-bottom: 1px solid var(--pr); }
+  .paper .masthead .mark { display: none; }
+  .paper .masthead h1 { font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.14; letter-spacing: -0.012em; color: var(--pink); margin-bottom: 14px; text-wrap: balance; }
+  .paper .masthead .sub { font-size: 19px; line-height: 1.5; color: var(--pm); margin-bottom: 18px; }
+  .paper .byline { font-family: var(--body); font-size: 14px; color: var(--pm); }
+  .paper .byline span + span { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--pr); }
+  .paper .status { display: inline-block; margin-top: 14px; padding: 3px 11px; border: 1px solid var(--pr); border-radius: 999px; font-family: var(--body); font-size: 13px; color: var(--pm); }
+  .paper p { margin-bottom: 1.1em; }
+  .paper strong { font-weight: 600; color: var(--pink); }
+  .paper em.ch, .paper .ch { font-family: var(--cjk); font-style: normal; }
+  .paper h2 { font-size: 27px; font-weight: 700; line-height: 1.2; color: var(--pink); margin: 2em 0 0.6em; letter-spacing: -0.005em; }
+  .paper h2 .ch { font-size: 0.62em; font-weight: 400; color: #666; margin-left: 10px; white-space: nowrap; }
+  .paper h3 { font-size: 22px; font-weight: 600; line-height: 1.25; color: var(--pink); margin: 1.8em 0 0.5em; }
+  .paper h4 { font-size: 19px; font-weight: 600; font-style: italic; color: var(--pink); margin: 1.5em 0 0.35em; }
+  .paper a { color: var(--pl); text-underline-offset: 2px; }
+  .paper sup.fn { font-size: 0.66em; line-height: 0; vertical-align: super; margin-left: 1px; }
+  .paper sup.fn a { text-decoration: none; padding: 0 1px; }
+  .paper ol.plain, .paper ul.plain { margin: 0 0 1.25em; padding-left: 1.5em; }
+  .paper .plain li { margin-bottom: 0.5em; padding-left: 0.2em; }
+  .paper .plain li::marker { color: #6b6b6b; }
+  .paper .tbl-wrap { margin: 1.6em 0; overflow-x: auto; }
+  .paper table.tbl { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+  .paper .tbl caption { caption-side: top; text-align: left; font-size: 15px; color: var(--pm); padding-bottom: 8px; }
+  .paper .tbl th { text-align: left; font-weight: 600; font-size: 14.5px; color: var(--pink); padding: 8px 12px 8px 0; border-top: 2px solid var(--pink); border-bottom: 1px solid var(--pink); }
+  .paper .tbl td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--pr); vertical-align: top; }
+  .paper .tbl tr:last-child td { border-bottom: 2px solid var(--pink); }
+  .paper .tbl .n { width: 2.2em; color: var(--pm); }
+  .paper .tbl .zh { font-family: var(--cjk); white-space: nowrap; }
+  .paper .tbl b { font-weight: 600; color: var(--pink); }
+  .paper .tbl th.num, .paper .tbl td.num { text-align: center; white-space: nowrap; width: 5.4em; padding-right: 0; }
+  .paper .tbl tr.sub td { color: var(--pm); }
+  .paper .tbl tr.sum td { font-weight: 600; color: var(--pink); }
+  .paper .conclusion { margin: 2em 0; padding-left: 1.1em; border-left: 3px solid var(--pink); font-size: 20px; line-height: 1.55; color: var(--pink); }
+  .paper .conclusion .label { display: block; margin-bottom: 4px; font-family: var(--body); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pm); }
+  .paper .endnotes { margin-top: 3em; padding-top: 1.4em; border-top: 1px solid var(--pr); }
+  .paper .endnotes h2 { margin-top: 0; font-size: 22px; }
+  .paper .endnotes ol { padding-left: 1.7em; }
+  .paper .endnotes li { font-size: 15.5px; line-height: 1.55; color: #444; margin-bottom: 0.7em; padding-left: 0.2em; }
+  .paper .endnotes li:target { background: #f1f1f1; }
+  .paper .endnotes li a { word-break: break-word; }
+  .paper .endnotes .back { text-decoration: none; margin-left: 4px; }
+  .paper .lit h3 { margin-top: 1.5em; font-size: 19px; }
+
+  /* переход между главной и статьёй: шапка стоит на месте, заголовок работы перетекает в заголовок статьи, остальное мягко уходит и проявляется */
+  .top { view-transition-name: site-nav; }
+  .feature h3 { view-transition-name: cosmo-title; }
+  #cosmo-doc .masthead h1 { view-transition-name: cosmo-title; }
+  .doc.live h3 { view-transition-name: keju-title; }
+  #keju-doc .masthead h1 { view-transition-name: keju-title; }
+  ::view-transition-group(*) { animation-duration: .7s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  .theme-swapping::view-transition-old(root) { animation: none; }
+  .theme-swapping::view-transition-new(root) { animation: none; }
+  .theme-swapping::view-transition-group(*) { animation: none; }
+  .theme-swapping .top, .theme-swapping .feature h3, .theme-swapping .doc.live h3, .theme-swapping .masthead h1 { view-transition-name: none !important; }
+  ::view-transition-old(root) { animation: vt-out .4s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  ::view-transition-new(root) { animation: vt-in .7s cubic-bezier(0.16, 1, 0.3, 1) .08s both; }
+  ::view-transition-old(cosmo-title), ::view-transition-old(keju-title) { animation: vt-fade-out .35s ease both; }
+  ::view-transition-new(cosmo-title), ::view-transition-new(keju-title) { animation: vt-fade-in .5s ease .15s both; height: 100%; object-fit: none; object-position: left top; }
+  ::view-transition-old(cosmo-title), ::view-transition-old(keju-title) { height: 100%; object-fit: none; object-position: left top; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-18px) scale(.985); filter: blur(6px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } }
+  @keyframes vt-fade-out { to { opacity: 0; } }
+  @keyframes vt-fade-in { from { opacity: 0; } }
+  /* без поддержки view transitions: статья и главная просто проявляются */
+  .novt .paper-view, .novt #home { animation: vt-in .7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .portrait { justify-self: start; max-width: 360px; }
+    .sec-head { grid-template-columns: 1fr; }
+    .feature { grid-template-columns: 1fr; }
+    .conf { grid-template-columns: minmax(0, 1fr) auto; }
+    .conf .body, .conf .where { grid-column: 1 / -1; }
+    .conf .mark { grid-row: 1; grid-column: 2; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16.5px; }
+    .menu { display: inline-block; }
+    .links { position: absolute; top: 100%; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98); transform-origin: top right; transition: opacity .3s, transform .5s var(--out), visibility .3s; }
+    .top.open .links { opacity: 1; visibility: visible; transform: none; }
+    .links a { padding: 14px 14px; font-size: 17px; }
+    .links a::after { display: none; }
+    .facts { grid-template-columns: 1fr; }
+    .fact, .fact + .fact { padding: 18px 0 16px; }
+    .roles { grid-template-columns: 1fr; }
+    .lngs { grid-template-columns: 1fr; }
+    .lngs-h { padding-top: 0; }
+    .lng-bar i { width: 12px; }
+    .lng { grid-template-columns: minmax(0, 1fr) auto 4.6em; gap: 12px; }
+    .lng-name { gap: 8px; }
+    .doc { grid-template-columns: 1fr; }
+    .doc .state { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; margin-top: 4px; }
+    .ct { grid-template-columns: 1fr; }
+    .paper { font-size: 18px; hyphens: auto; }
+    .paper table.tbl { font-size: 15px; }
+    .paper .tbl th, .paper .tbl td { padding-right: 8px; }
+    .paper .conclusion { font-size: 19px; }
+    .paper h1, .paper h2, .paper h3, .paper .tbl { hyphens: manual; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .lng .lng-bar i.f::after { transform: none !important; transition: none !important; }
+    .js .rv, .js .hero h1 .ch, .js .portrait { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
+    .ticker-track { animation: none; }
+    .novt .paper-view, .novt #home { animation: none; }
+    .btn, .btn::before, .doc h3, .feature { transition: none; }
+  }
+</style>
+
+</head>
+<body>
+<header class="top" id="nav">
+  <div class="in">
+    <a class="logo" href="#top"><span class="en">Makar Ivlev</span><span class="ru">Макар Ивлев</span></a>
+    <div class="top-r">
+      <nav class="links" id="links" aria-label="Main">
+        <a href="#about" data-sec="about" id="navAbout" hidden><span class="en">About</span><span class="ru">Обо мне</span></a>
+        <a href="#mun" data-sec="mun"><span class="en">Model UN</span><span class="ru">Модели ООН</span></a>
+        <a href="#work" data-sec="work"><span class="en">Research</span><span class="ru">Исследования</span></a>
+        <a href="#contact" data-sec="contact" id="navContact"><span class="en">Contact</span><span class="ru">Контакты</span></a>
+      </nav>
+      <button class="theme" id="themeBtn" type="button" aria-pressed="false"><span class="sr"><span class="en">Dark theme</span><span class="ru">Тёмная тема</span></span><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.4"/><path d="M9 1.5v1.8M9 14.7v1.8M1.5 9h1.8M14.7 9h1.8M3.7 3.7l1.3 1.3M13 13l1.3 1.3M3.7 14.3 5 13M13 5l1.3-1.3"/></svg><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.6A6.3 6.3 0 0 1 7.4 3a6.3 6.3 0 1 0 7.6 7.6Z"/></svg></button>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span class="en">RU</span><span class="ru">EN</span></button>
+      <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links"><span class="en">Menu</span><span class="ru">Меню</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero in" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="chips rv"><span class="status"><i></i><span class="en">Open to internships</span><span class="ru">Открыт к стажировкам</span></span><a class="status school" href="#about"><span class="en">Letovo School · High school</span><span class="ru">«Летово» · старшая школа</span></a></div>
+        <h1><span class="sr en">Makar Ivlev</span><span class="sr ru">Макар Ивлев</span><span class="w en" data-split aria-hidden="true">Makar</span><span class="w en" data-split aria-hidden="true">Ivlev</span><span class="w ru" data-split aria-hidden="true">Макар</span><span class="w ru" data-split aria-hidden="true">Ивлев</span></h1>
+        <p class="lede rv" style="--d:.45s"><span class="en">I focus on <b>international relations</b>, <b>politics</b> and the <b>UN system</b>. Research, analysis and Model UN.</span><span class="ru">Занимаюсь <b>международными отношениями</b>, <b>политикой</b> и <b>системой ООН</b>. Исследования, аналитика и Модели ООН.</span></p>
+        <div class="cta rv" style="--d:.6s">
+          <a class="btn fill" href="#cosmo"><span class="en">Read the research</span><span class="ru">Читать исследование</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+          <a class="btn ghost" href="#mun"><span class="en">Model UN</span><span class="ru">Модели ООН</span></a>
+        </div>
+      </div>
+      <div class="portrait" id="portrait" role="img" aria-label="Makar Ivlev / Макар Ивлев"></div>
+    </div>
+
+    <div class="facts">
+      <a class="fact rv" href="#mun"><b><span class="en">6 Model UNs</span><span class="ru">6 Моделей ООН</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></b><span><span class="en">as a delegate, from the Human Rights Council to the IAEA. Best Delegate at Model APEC 2026</span><span class="ru">в роли делегата, от Совета по правам человека до МАГАТЭ. Лучший делегат Модели АТЭС 2026</span></span></a>
+      <a class="fact rv" href="#work" style="--d:.1s"><b><span class="en">Research</span><span class="ru">Исследования</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></b><span><span class="en">“Generation 1.5”, the Sustainable Development Goals, the Qing keju</span><span class="ru">«Поколение 1.5», цели устойчивого развития, кэцзюй</span></span></a>
+      <a class="fact rv" href="#mun" style="--d:.2s"><b><span class="en">Organizer</span><span class="ru">Организатор</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></b><span><span class="en">of the Letovo School Model UN club</span><span class="ru">клуба Модели ООН школы «Летово»</span></span></a>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+    <span class="en">International relations</span><span class="en">International law</span><span class="en">UN system</span><span class="en">Model UN</span><span class="en">Research</span><span class="en">Geopolitics</span><span class="en">Human rights</span>
+    <span class="ru">Международные отношения</span><span class="ru">Международное право</span><span class="ru">Система ООН</span><span class="ru">Модели ООН</span><span class="ru">Исследования</span><span class="ru">Геополитика</span><span class="ru">Права человека</span>
+  </div></div>
+
+  <div id="aboutMount"></div>
+
+  <section class="sec in" id="mun">
+    <div class="sec-head">
+      <h2 class="title rv"><span class="en">Model UN</span><span class="ru">Модели ООН</span></h2>
+    </div>
+    <div class="roles">
+      <div class="role rv"><small><span class="en">Organizer</span><span class="ru">Организатор</span></small><b><span class="en">Letovo School Model UN</span><span class="ru">Модель ООН школы «Летово»</span></b></div>
+      <div class="role rv" style="--d:.08s"><small><span class="en">Chair</span><span class="ru">Президент</span></small><b><span class="en">Historical Human Rights Council, Letovo School Model UN</span><span class="ru">Исторический СПЧ, Модель ООН школы «Летово»</span></b></div>
+    </div>
+    <ol class="confs" reversed>
+      <li class="conf upcoming rv"><span class="country"><span class="en">China</span><span class="ru">Китай</span></span><span class="body"><span class="en">Security Council</span><span class="ru">Совет Безопасности</span></span><span class="where"><span class="en">HSEMUN-27, HSE University, March 1 to 6, 2027</span><span class="ru">HSEMUN-27, НИУ ВШЭ, 1–6 марта 2027</span></span><span class="mark next"><span class="en">Upcoming</span><span class="ru">Впереди</span></span></li>
+      <li class="conf rv"><span class="country"><span class="en">Republic of Korea</span><span class="ru">Республика Корея</span></span><span class="body"><span class="en">Telecommunications and Information Working Group</span><span class="ru">Рабочая группа по телекоммуникациям и информации</span></span><span class="where"><span class="en">Model APEC, RUDN University, 2026</span><span class="ru">Модель АТЭС, РУДН, 2026</span></span><span class="mark award"><span class="en">Best Delegate</span><span class="ru">Лучший делегат</span></span></li>
+      <li class="conf rv"><span class="country"><span class="en">Malaysia</span><span class="ru">Малайзия</span></span><span class="body"><span class="en">General Assembly, Third Committee</span><span class="ru">Третий комитет Генеральной Ассамблеи</span></span><span class="where"><span class="en">C-MIMUN 2026, MGIMO University</span><span class="ru">C-MIMUN 2026, МГИМО</span></span><span></span></li>
+      <li class="conf rv"><span class="country"><span class="en">Japan</span><span class="ru">Япония</span></span><span class="body"><span class="en">International Atomic Energy Agency</span><span class="ru">МАГАТЭ</span></span><span class="where"><span class="en">LYC-MUN, HSE Lyceum</span><span class="ru">LYC-MUN, Лицей НИУ ВШЭ</span></span><span></span></li>
+      <li class="conf rv"><span class="country"><span class="en">USA</span><span class="ru">США</span></span><span class="body"><span class="en">General Assembly</span><span class="ru">Генеральная Ассамблея</span></span><span class="where"><span class="en">Letovo Model UN, session III</span><span class="ru">Модель ООН «Летово», III сессия</span></span><span></span></li>
+      <li class="conf rv"><span class="country"><span class="en">Japan</span><span class="ru">Япония</span></span><span class="body"><span class="en">General Assembly</span><span class="ru">Генеральная Ассамблея</span></span><span class="where"><span class="en">Letovo Model UN, session II</span><span class="ru">Модель ООН «Летово», II сессия</span></span><span></span></li>
+      <li class="conf rv"><span class="country"><span class="en">China</span><span class="ru">Китай</span></span><span class="body"><span class="en">Human Rights Council</span><span class="ru">Совет по правам человека</span></span><span class="where"><span class="en">Letovo Model UN, session I</span><span class="ru">Модель ООН «Летово», I сессия</span></span><span></span></li>
+    </ol>
+  </section>
+
+  <section class="sec in" id="work">
+    <div class="sec-head">
+      <h2 class="title rv"><span class="en">Research</span><span class="ru">Исследования</span></h2>
+      <p class="rv" style="--d:.1s"><span class="en">Research and articles on migration, history and global politics. Written in Russian.</span><span class="ru">Исследования и статьи о миграции, истории и мировой политике.</span></p>
+    </div>
+    <a class="feature rv" href="#cosmo" id="feature">
+      <div>
+        <h3><span class="en">The Cosmopolitan Outlook of “Generation 1.5”</span><span class="ru">Космополитическое мировоззрение «поколения 1.5»</span></h3>
+        <div class="meta"><span class="en">Research · 23 min read · in Russian</span><span class="ru">Исследование · чтение 23 мин</span></div>
+      </div>
+      <div>
+        <p><span class="en">Did leaving the USSR as a child around 1990 make people cosmopolitan as adults? A study of the people from the project “Born in the USSR”, who emigrated at the age of 6 to 12.</span><span class="ru">Сделала ли эмиграция из СССР на рубеже 1980-х и 1990-х своих героев космополитами во взрослом возрасте? Исследование на примере участников проекта «Рожденные в СССР», уехавших в возрасте от 6 до 12 лет.</span></p>
+        <span class="go"><span class="en">Read</span><span class="ru">Читать</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+    <div class="docs">
+      <a class="doc live rv" href="#keju">
+        <h3><span class="en">What a Qing Official Had to Know to Pass the Keju</span><span class="ru">Что должен знать чиновник Цин для сдачи кэцзюй</span></h3>
+        <div class="meta"><span class="en">Article · 8 min read · in Russian</span><span class="ru">Статья · чтение 8 мин</span></div>
+        <div class="state"><span class="en">Growing into a research paper</span><span class="ru">Дорабатывается до исследования</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></div>
+      </a>
+      <div class="doc soon rv">
+        <h3><span class="en">How Geopolitics Reshapes Cities</span><span class="ru">Как геополитика меняет города</span></h3>
+        <div class="meta"><span class="en">Research</span><span class="ru">Исследование</span></div>
+        <div class="state"><span class="en">Coming soon</span><span class="ru">Скоро</span></div>
+      </div>
+      <div class="doc soon rv">
+        <h3><span class="en">Military Spending and the Sustainable Development Goals</span><span class="ru">Военные расходы и цели устойчивого развития</span></h3>
+        <div class="meta"><span class="en">Article</span><span class="ru">Статья</span></div>
+        <div class="state"><span class="en">Coming soon</span><span class="ru">Скоро</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="contactMount"></div>
+</main>
+
+<div class="paper-view" id="keju-view">
+  <div class="paper-bar"><a href="#work"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg><span class="en">All research</span><span class="ru">Все исследования</span></a><small class="en">Written in Russian</small></div>
+  <div class="paper" id="keju-doc" lang="ru"><div class="page">
+
+  <header class="masthead">
+    <h1>Что должен знать чиновник Цин для сдачи Кэцзюй</h1>
+    <p class="sub">Конфуцианская классика, «восьминогое сочинение» и путь к государственной должности в императорском Китае</p>
+    <div class="byline"><span>Макар Ивлев</span><span>Ноябрь 2026</span></div>
+    <p class="status">В процессе доработки до исследования</p>
+  </header>
+
+  <main class="article">
+
+    <p>1300 лет. Столько просуществовал кэцзюй (<em class="ch">科举</em>): система государственных экзаменов, через которую прошли миллионы китайцев, мечтавших о чиновничьей карьере.<sup class="fn"><a href="#n1" id="r1">1</a></sup> Оформился он при Суй, а упразднили его только в 1905-м, когда династия Цин уже доживала последние годы. Суть была простой: хочешь место в имперской бюрократии, сдай экзамен. Неважно, из какой ты семьи: формально дорога была открыта почти любому мужчине, кроме групп «низкого» статуса, например актеров, музыкантов и мелких служащих ямэней.<sup class="fn"><a href="#n2" id="r2">2</a></sup> На деле все обстояло сложнее: подготовка стоила огромных денег и съедала годы жизни.</p>
+
+    <p>Историк Бенджамин Элман пишет, что конфуцианскую ортодоксию с 1400 по 1900 год осваивали миллионы кандидатов на экзаменах.<sup class="fn"><a href="#n3" id="r3">3</a></sup> Конфуцианство держалось на плаву веками во многом потому, что экзамены требовали его зубрить. С XVI века европейцы начали называть китайских чиновников «мандаринами», и за этим словом стояла именно экзаменационная выучка. При одной только Цин выдали около 26 600 степеней цзиньши за 112 экзаменационных сессий.<sup class="fn"><a href="#n4" id="r4">4</a></sup> Цифры впечатляют.</p>
+
+    <p>Я хочу показать простую вещь. Кэцзюй обещал отбор по знаниям, но на деле отбирал тех, кто мог позволить себе годы подготовки, и от Мин к Цин лестница становилась все уже. При этом именно она удерживала образованных людей внутри системы: когда экзамены отменили, часть этой элиты пошла в революционные организации. Чтобы это увидеть, сначала надо понять, что конкретно зубрил будущий цинский чиновник.</p>
+
+    <h2 id="s1">Четырехкнижие и Пятиканоние <span class="ch">四書五經</span></h2>
+
+    <p>Фундамент всей подготовки: два блока текстов. Первый, <strong>Четырехкнижие</strong> (<em class="ch">四書</em>). Сюда входили «Лунь юй» (те самые «Беседы и суждения» Конфуция), «Мэн-цзы», «Да сюэ» («Великое учение») и «Чжун юн» («Учение о середине»). Объединил эту четверку неоконфуцианец Чжу Си еще в XII веке, а обязательной основой экзаменов она стала в 1313 году, при Юань.<sup class="fn"><a href="#n5" id="r5">5</a></sup> Школа Чэн-Чжу, к которой принадлежал Чжу Си, получила статус государственной идеологии, и отступать от нее на экзамене значило провалиться.</p>
+
+    <p>Второй блок: <strong>Пятиканоние</strong> (<em class="ch">五經</em>). Тексты куда древнее: «И цзин» (Книга перемен), «Ши цзин» (Книга песен), «Шу цзин» (Книга документов), «Ли цзи» (Записки о ритуалах), «Чуньцю» (Летопись Весен и Осеней). Мало было понять эти тексты, их надо было знать наизусть, целиком, а не отрывками. По оценке, которую приводит Элман, конфуцианский канон содержал порядка 400 000 иероглифов.<sup class="fn"><a href="#n6" id="r6">6</a></sup> Все это нужно было держать в голове, потому что на самом экзамене никаких шпаргалок и книг не допускалось.</p>
+
+    <h2 id="s2">«Восьминогое сочинение» <span class="ch">八股文</span></h2>
+
+    <p>Знать тексты - полдела. Писать тоже нужно было по-особенному. Главный жанр экзамена, багувэнь (<em class="ch">八股文</em>), или «восьминогое сочинение». Формат жесткий, он закрепился при Мин и перешел к Цин без особых изменений. Сочинение делилось на восемь частей, «ног»: вступление из трех шагов, четыре основные «ноги» и заключение.<sup class="fn"><a href="#n7" id="r7">7</a></sup></p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <caption>Таблица 1. Восемь частей багувэнь в порядке написания</caption>
+        <thead><tr><th>№</th><th>Часть</th><th></th><th>Что в ней происходит</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td><b>Поти</b></td><td class="zh">破題</td><td>вскрытие темы в двух фразах</td></tr>
+          <tr><td class="n">2</td><td><b>Чэнти</b></td><td class="zh">承題</td><td>принятие и развитие темы</td></tr>
+          <tr><td class="n">3</td><td><b>Цицзян</b></td><td class="zh">起講</td><td>начало основного рассуждения</td></tr>
+          <tr><td class="n">4</td><td><b>Цигу</b></td><td class="zh">起股</td><td>первая основная «нога»</td></tr>
+          <tr><td class="n">5</td><td><b>Чжунгу</b></td><td class="zh">中股</td><td>средняя «нога»</td></tr>
+          <tr><td class="n">6</td><td><b>Хоугу</b></td><td class="zh">後股</td><td>поздняя «нога»</td></tr>
+          <tr><td class="n">7</td><td><b>Шугу</b></td><td class="zh">束股</td><td>завершающая «нога»</td></tr>
+          <tr><td class="n">8</td><td><b>Дацзе</b></td><td class="zh">大結</td><td>заключение</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Главная особенность: строгий параллелизм. Фразы строились парами, одна против другой, как антитеза.<sup class="fn"><a href="#n8" id="r8">8</a></sup> Объем жестко ограничивался: сочинение умещалось примерно в 550-700 иероглифов.<sup class="fn"><a href="#n9" id="r9">9</a></sup> И еще одно ограничение, пожалуй самое давящее: придумывать свое было нельзя, сочинение должно было укладываться в рамки канона.<sup class="fn"><a href="#n10" id="r10">10</a></sup> Собственное мнение? Забудьте.</p>
+
+    <h2 id="s3">Три ступени на пути к должности <span class="ch">三級考試</span></h2>
+
+    <p>Экзамен не сдавался разом: это была лестница. Окончательно она сложилась при Мин, а Цин приняла ее почти без изменений.<sup class="fn"><a href="#n11" id="r11">11</a></sup></p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <caption>Таблица 2. Ступени экзамена в эпоху Цин</caption>
+        <thead><tr><th>Ступень</th><th>Экзамен</th><th colspan="2">Степень</th></tr></thead>
+        <tbody>
+          <tr><td>Низшая</td><td>уездный, префектурный и «академический»</td><td><b>Сюцай</b></td><td class="zh">秀才</td></tr>
+          <tr><td>Средняя</td><td>провинциальный, раз в три года</td><td><b>Цзюйжэнь</b></td><td class="zh">舉人</td></tr>
+          <tr><td>Высшая</td><td>столичный и дворцовый, в Пекине</td><td><b>Цзиньши</b></td><td class="zh">進士</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Начинали с экзаменов низшей ступени. Они шли в несколько этапов: уездный, префектурный и третий, который проводил провинциальный управляющий образованием (<em class="ch">院試</em>, юаньши).<sup class="fn"><a href="#n12" id="r12">12</a></sup> Прошел все, получаешь степень <strong>сюцай</strong> (<em class="ch">秀才</em>), что-то вроде «цветущего таланта». Звучит красиво, но конкуренция зверская: в конце XIX века на тысячу жителей приходился примерно один обладатель такой степени, а из двух или трех миллионов ежегодных кандидатов проходил около одного процента.<sup class="fn"><a href="#n13" id="r13">13</a></sup></p>
+
+    <p>Следующая планка: провинциальный экзамен, раз в три года. К нему допускали обладателей степени сюцай. Степень <strong>цзюйжэнь</strong> (<em class="ch">舉人</em>), «выдвинутый муж», давала статус джентри и ощутимые привилегии: налоговые льготы, защиту от телесных наказаний, а главное, путь к должностям. Ее можно было и купить, хотя этот путь был менее распространенным.<sup class="fn"><a href="#n14" id="r14">14</a></sup></p>
+
+    <p>Вершина: столичный и дворцовый экзамены в Пекине. Степень <strong>цзиньши</strong> (<em class="ch">進士</em>) открывала путь к самым высоким постам. Дворцовый экзамен проходил в Зале Сохранения Гармонии под надзором императора. Имена прошедших записывали на «Золотой список» (<em class="ch">金榜</em>): лист желтой бумаги, скрепленный императорской печатью. Малый экземпляр представляли императору, большой вывешивали у восточных ворот Чанъань на всеобщее обозрение.<sup class="fn"><a href="#n15" id="r15">15</a></sup></p>
+
+    <h2 id="s4">Каллиграфия, стихи и политика</h2>
+
+    <p>Канон и багувэнь, это ядро, но не все. Кандидат должен был владеть <strong>каллиграфией</strong>. На провинциальном и столичном экзаменах работы переписывали писари красной тушью, чтобы почерк не выдал автора, но на дворцовом экзамене кандидат писал сам, и его почерк оставался на виду.<sup class="fn"><a href="#n16" id="r16">16</a></sup></p>
+
+    <p>Отдельно шли <strong>стихи</strong> в жанре ши (<em class="ch">詩</em>). При Мин поэзию из программы убрали, но цинский двор ее вернул: в 1757 году стихотворное задание вошло в постоянную систему экзаменов, а с 1787 года в первой сессии провинциального экзамена писали стихотворение из восьми строк по пять иероглифов.<sup class="fn"><a href="#n17" id="r17">17</a></sup> Были и <strong>политические рассуждения</strong> (<em class="ch">策論</em>, цэлунь): кандидат отвечал на вопросы о классике, истории и текущих делах государства, опираясь на исторические прецеденты и конфуцианские принципы.<sup class="fn"><a href="#n18" id="r18">18</a></sup></p>
+
+    <h2 id="s5">Как это проходило и как ловили мошенников</h2>
+
+    <p>Обстановка на экзамене не для слабонервных. Кандидата запирали в крохотную кабинку, каочан (<em class="ch">考場</em>). Провинциальный экзамен шел примерно девять дней, в три сессии, и кабинка была местом, где кандидат ел, спал и писал.<sup class="fn"><a href="#n19" id="r19">19</a></sup> Разговаривать запрещено. Выходить во время сессии тоже.</p>
+
+    <p>С мошенничеством не церемонились: пойманным грозило суровое наказание, вплоть до казни. Причем наказывали и экзаменуемых, и самих экзаменаторов. В 1658 году по делу о злоупотреблениях на экзамене в Цзяннани казнили главных экзаменаторов и ряд их помощников, а в 1859 году за скандал 1858 года казнили Бай Цзюня (<em class="ch">柏葰</em>), главу Палаты доходов.<sup class="fn"><a href="#n20" id="r20">20</a></sup> Работы переписывали писари красной тушью, чтобы по почерку нельзя было вычислить автора.<sup class="fn"><a href="#n21" id="r21">21</a></sup> А назначенным чиновникам запрещали служить в родной провинции, и срок службы на одном месте ограничивался тремя годами, чтобы никто не успевал обрасти связями.<sup class="fn"><a href="#n22" id="r22">22</a></sup></p>
+
+    <p>Отдельная история: этнические квоты. Цин маньчжурская династия, и это отражалось на экзаменах. Поначалу соотношение маньчжуров к ханьцам на дворцовом экзамене составляло 4:6 (до 1655 года). Для знаменных в 1652-1655 годах действовала квота 4:2:4 (маньчжуры, монголы, ханьцы). Знаменным маньчжурам, не знавшим классического китайского, с 1651 года разрешалось сдавать специальные «переводческие» экзамены, которые отменили в 1840 году.<sup class="fn"><a href="#n23" id="r23">23</a></sup></p>
+
+    <h2 id="s6">На каком языке и как долго готовились</h2>
+
+    <p>Язык экзамена, <strong>вэньянь</strong> (<em class="ch">文言</em>), классический литературный китайский. Он имел мало общего с тем, как люди разговаривали на улице. Владеть им обязательное условие, без вариантов. Учиться начинали в детстве: по словам Джона Фэрбэнка, мальчик лет с семи примерно шесть лет заучивал Четырехкнижие и Пятиканоние, около 431 000 иероглифов.<sup class="fn"><a href="#n24" id="r24">24</a></sup> Удовольствие не из дешевых.</p>
+
+    <p>Многие тратили на подготовку всю жизнь. Буквально. Зафиксированы случаи, когда экзамен сдавали мужчины за 70, за 80 лет. В 1889 году среди кандидатов провинциального экзамена в Аньхое нашлось 35 человек старше 80 и 18 старше 90.<sup class="fn"><a href="#n25" id="r25">25</a></sup> Вокруг кэцзюй выросла целая индустрия: издательства штамповали сборники образцовых багувэнь, комментарии, пособия. Самый знаменитый сборник, императорский «Циньдин Сышу вэнь», составил Фан Бао (1668-1749) по заказу двора.</p>
+
+    <h2 id="s7">Конец системы</h2>
+
+    <p>К концу XIX века критика в адрес кэцзюй звучала все громче. Экзамены проверяли знание текстов тысячелетней давности, а Китаю отчаянно не хватало инженеров, военных специалистов, людей с научным образованием. Западные державы теснили империю, и зубрежка Конфуция выглядела все менее уместным ответом на эти вызовы. Вдобавок степени и должности можно было купить.<sup class="fn"><a href="#n26" id="r26">26</a></sup></p>
+
+    <p>В 1905 году кэцзюй отменили. Инициировали это Юань Шикай, Инь Чан и Чжан Чжидун.<sup class="fn"><a href="#n27" id="r27">27</a></sup> Миллионы людей, годами готовившихся к экзаменам, разом потеряли жизненный ориентир. Экономисты Ин Бай и Жуйсюэ Цзя связывают отмену экзаменов с ростом участия в революционных организациях и с более частыми восстаниями 1911 года там, где через экзамены раньше поднималось больше людей.<sup class="fn"><a href="#n28" id="r28">28</a></sup></p>
+
+    <p>Посмотрим, насколько честной была эта лестница. Пин-ти Хо в исследовании 1962 года подсчитал: при Мин около 47,5% цзиньши происходили из семей, где три предыдущих поколения не имели даже низшей степени, то есть экзамены действительно поднимали наверх людей без связей. При Цин эта доля упала до 19,1%.<sup class="fn"><a href="#n29" id="r29">29</a></sup> Лестница существовала, но со временем становилась уже, а позднейшие работы на данных за несколько поколений находят больше преемственности статуса, чем находил Хо.<sup class="fn"><a href="#n30" id="r30">30</a></sup> Идея экзаменов пережила империю: Сунь Ятсен предложил Экзаменационный юань как одну из пяти ветвей власти, а в 1928 году, при Национальном правительстве, его начали создавать.<sup class="fn"><a href="#n31" id="r31">31</a></sup> Элементы кэцзюй сохраняются в отборе на госслужбу и в КНР, и на Тайване.<sup class="fn"><a href="#n32" id="r32">32</a></sup></p>
+
+    <div class="conclusion">
+      <span class="label">Вывод</span>
+      Кэцзюй обещал, что наверх ведет знание, а вел туда в основном тех, кто мог оплатить подготовку. Но пока лестница стояла, образованные люди стремились по ней подняться, а не сломать дом. Когда ее убрали, этот расчет перестал работать.
+    </div>
+
+    <section class="endnotes" id="notes">
+      <h2>Примечания</h2>
+      <ol>
+        <li id="n1">Экзаменационная система просуществовала с 605 по 1905 год. Bai, Y., Jia, R. (2016). «Elite Recruitment and Political Stability: The Impact of the Abolition of China's Civil Service Exam», <em>Econometrica</em> 84(2): 677-733. Рабочая версия: <a href="https://conference.nber.org/conf_papers/f78705/f78705.pdf">conference.nber.org/conf_papers/f78705</a>. <a class="back" href="#r1">↩</a></li>
+        <li id="n2">Группы «низкого» статуса не допускались к экзаменам: у Британники это проститутки, музыканты, актеры и мелкие служащие местных управ (тюремщики, привратники). Britannica, «China», раздел «Qing society»: <a href="https://www.britannica.com/place/China/Qing-society">britannica.com/place/China/Qing-society</a>. См. также Ye Xiaoqing, «The Legal and Social Status of Theatrical Performers in Beijing during the Qing», <em>East Asian History</em> 25/26: <a href="https://eah.anu.edu.au/sites/default/files/article-content/25-26/EAH25-26_04.pdf">eah.anu.edu.au</a>. <a class="back" href="#r2">↩</a></li>
+        <li id="n3">Elman, B. A. (2014). «Late Traditional Chinese Civilization in Motion, 1400-1900», в: Gal, O., Zheng, Y. (eds.), <em>Motion and Knowledge in the Changing Early Modern World</em>, Springer, с. 169 и далее. <a href="https://mittalsouthasiainstitute.harvard.edu/wp-content/uploads/2018/11/Elman-2014-Late-Traditional-Chinese-Civilization-in-Motion2c-1.pdf">PDF</a>. <a class="back" href="#r3">↩</a></li>
+        <li id="n4">Wikipedia, «Imperial examination»: в таблице 26 622 цзиньши за 112 экзаменов 1644-1905 (в тексте статьи 26 747), отсюда «около 26 600». <a href="https://en.wikipedia.org/wiki/Imperial_examination">en.wikipedia.org/wiki/Imperial_examination</a>. <a class="back" href="#r4">↩</a></li>
+        <li id="n5">Четырехкнижие как основа экзаменов с 1313 года: Britannica, «Sishu» (<a href="https://www.britannica.com/print/article/562171">britannica.com</a>); Elman, B. A. (2011). «Early Modern or Late Imperial Philology?», <em>Frontiers of History in China</em> 6(1): 3-25 (<a href="https://www.princeton.edu/~elman/documents/Benjamin%20A.%20Elman%2C%20Early%20Modern%20or%20Late%20Imperial%20Philology%20%282010%29.pdf">PDF</a>), где толкования Чэн И и Чжу Си закреплены как ортодоксия с 1313 по 1905 год. Издание Четырех книг Чжу Си в 1190 году: <a href="https://rd.springer.com/chapter/10.1007/978-3-030-29175-4_22">Dao Companion to Zhu Xi's Philosophy</a>. <a class="back" href="#r5">↩</a></li>
+        <li id="n6">«Около 400 000 иероглифов в конфуцианских классиках» со ссылкой на Elman (2000): <a href="https://aeon.co/essays/why-chinese-minds-still-bear-the-long-shadow-of-keju">Aeon</a>. Близкая оценка, 431 000 иероглифов для Четырех книг и Пяти канонов, приводится у Фэрбэнка (см. примечание 24). <a class="back" href="#r6">↩</a></li>
+        <li id="n7">Восемь частей (поти, чэнти, цицзян, цигу, чжунгу, хоугу, шугу, дацзе) и закрепление формата в начале Мин: Wikipedia, «Eight-legged essay», на основе Elman, B. A. (2009). «Eight-Legged Essay», в: Cheng, L. (ed.), <em>Berkshire Encyclopedia of China</em>, с. 695-698. <a href="https://en.wikipedia.org/wiki/Eight-legged_essay">en.wikipedia.org/wiki/Eight-legged_essay</a>. <a class="back" href="#r7">↩</a></li>
+        <li id="n8">Строгий параллелизм и сбалансированные пары фраз: «Two Model Essays for the Civil Service Exams», отрывок на сайте курса Justin Jacobs, American University: <a href="https://edspace.american.edu/justinjacobs/wp-content/uploads/sites/986/2022/12/28-Two-Model-Essays-for-the-Civil-Service-Exams22.pdf">PDF</a>. <a class="back" href="#r8">↩</a></li>
+        <li id="n9">От 550 до 700 иероглифов: Wikipedia, «Imperial examination». В том же отрывке (см. примечание 8) требование растет с примерно пятисот иероглифов в конце Мин до более семисот в середине Цин. <a href="https://en.wikipedia.org/wiki/Imperial_examination">en.wikipedia.org/wiki/Imperial_examination</a>. <a class="back" href="#r9">↩</a></li>
+        <li id="n10">Писать новаторски или творчески было нельзя: Wikipedia, «Eight-legged essay», вводный раздел. <a href="https://en.wikipedia.org/wiki/Eight-legged_essay">en.wikipedia.org/wiki/Eight-legged_essay</a>. <a class="back" href="#r10">↩</a></li>
+        <li id="n11">Система достигла окончательной формы при Мин и почти без изменений перешла к Цин: New World Encyclopedia, «Imperial Examinations (Keju)» (<a href="https://www.newworldencyclopedia.org/entry/Imperial_examinations">ссылка</a>); уровни экзаменов позднего императорского Китая: Jordan, D. K., «Civil Service Table», UCSD (<a href="https://pages.ucsd.edu/~dkjordan/chin/CivilServiceTable.html">ссылка</a>). <a class="back" href="#r11">↩</a></li>
+        <li id="n12">Нижняя ступень: уездный экзамен, префектурный экзамен и экзамен под руководством провинциального управляющего образованием: Jordan, D. K., «Civil Service Table», UCSD. <a href="https://pages.ucsd.edu/~dkjordan/chin/CivilServiceTable.html">pages.ucsd.edu/~dkjordan</a>. <a class="back" href="#r12">↩</a></li>
+        <li id="n13">Примерно один обладатель степени на тысячу жителей и около 1% прошедших среди двух или трех миллионов ежегодных кандидатов: Wikipedia, «Imperial examination», вводный раздел. <a href="https://en.wikipedia.org/wiki/Imperial_examination">en.wikipedia.org/wiki/Imperial_examination</a>. <a class="back" href="#r13">↩</a></li>
+        <li id="n14">Цзюйжэнем мог стать только обладатель степени шэнъюань; второй путь, менее распространенный, покупка. Статус джентри и связанные привилегии: Wikipedia, «Juren» (<a href="https://en.wikipedia.org/wiki/Juren">ссылка</a>). Налоговые льготы и защита от телесных наказаний описаны для успешных кандидатов в целом: WorldHistory.org, «The Civil Service Examinations of Imperial China» (<a href="https://www.worldhistory.org/article/1335/">ссылка</a>). <a class="back" href="#r14">↩</a></li>
+        <li id="n15">Дворцовый экзамен в Зале Сохранения Гармонии, лист желтой бумаги, малый и большой списки: UNESCO Silk Roads, «Golden Lists of the Qing Dynasty Imperial Examination» (<a href="https://en.unesco.org/silkroad/silk-road-themes/documentary-heritage/golden-lists-qing-dynasty-imperial-examination">ссылка</a>). Список писали по указу и скрепляли императорской печатью, вывешивали у восточных ворот Чанъань: Academia Sinica, «Golden Lists/Golden Placard» (<a href="https://newarchive.ihp.sinica.edu.tw/en/document/27">ссылка</a>). <a class="back" href="#r15">↩</a></li>
+        <li id="n16">Переписывание работ писарями красной тушью на провинциальном и столичном экзаменах: Academia Sinica, «Transcribed Metropolitan Examination Paper» (<a href="https://newarchive.ihp.sinica.edu.tw/en/document/35">ссылка</a>). На финальном экзамене работы шли императору без копирования, почерк оставался виден: China Daily, «Whispers from the hall of secrets», 24.10.2025 (<a href="https://www.chinadaily.com.cn/a/202510/24/WS68fad077a310f735438b69f6_4.html">ссылка</a>). <a class="back" href="#r16">↩</a></li>
+        <li id="n17">Поэзия убрана из экзаменов Мин в 1370-1371 годах: Elman 2014 (см. примечание 3). Стихотворное задание вошло в постоянную систему на 22-й год Цяньлуна (1757): Liu Yang, <em>Studies in Qing History</em> 2021(2) (<a href="https://qsyj.ruc.edu.cn/EN/Y2021/V0/I2/90">аннотация</a>). С 1787 года в первой сессии провинциального экзамена стихотворение из восьми строк по пять иероглифов: Academia Sinica, «Provincial Examination» (<a href="https://newarchive.ihp.sinica.edu.tw/en/document/31">ссылка</a>). <a class="back" href="#r17">↩</a></li>
+        <li id="n18">Третья сессия провинциального экзамена: пять вопросов о политике, текущих делах и истории; в столичном экзамене 1763 года: о классике, истории, текущих делах и способах решения проблем. Academia Sinica, «Provincial Examination» (<a href="https://newarchive.ihp.sinica.edu.tw/en/document/31">ссылка</a>); коллекция Academia Sinica, «Questions from the 3rd Section of the Metropolitan Examination» (<a href="https://museum.sinica.edu.tw/en/collection/17/item/188/">ссылка</a>). <a class="back" href="#r18">↩</a></li>
+        <li id="n19">Провинциальный экзамен проходил в восьмом лунном месяце и состоял из трех сессий: Academia Sinica, «Provincial Examination» (см. примечание 18). Девять дней испытаний описаны у Smith, A. H., <em>Chinese Characteristics</em>, гл. «Industry», с. 29, по сообщениям «Пекинской газеты» 1889 года (<a href="https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3AChinese_Characteristics.djvu/37">скан на Wikisource</a>). <a class="back" href="#r19">↩</a></li>
+        <li id="n20">Дело в Цзяннани: главные и вторые экзаменаторы и 17 помощников казнены (документ 1658 года): Academia Sinica (<a href="https://museum.sinica.edu.tw/en/collection/17/item/1167/">ссылка</a>). Бай Цзюнь (Bojun) казнен 17 марта 1859 года после скандала 1858 года в Шуньтяне, самый высокопоставленный чиновник, казненный по делу об экзаменах в истории Цин: «Corruption and its Enemies», <em>Études chinoises</em> 2016 (<a href="https://isidore.science/document/10.3406/etchi.2016.1562">ссылка</a>). <a class="back" href="#r20">↩</a></li>
+        <li id="n21">Все оригиналы провинциальных и столичных работ переписывались писарями красной тушью до проверки, чтобы почерк не выдавал личность кандидата: Academia Sinica, <a href="https://museum.sinica.edu.tw/en/collection/17/item/182/">museum.sinica.edu.tw</a>. <a class="back" href="#r21">↩</a></li>
+        <li id="n22">Правило избегания: кандидат не мог быть назначен в родную провинцию (со ссылкой на Wei 1992): «Designing Heaven's Will: The job assignment in the Chinese imperial civil service», <a href="https://arxiv.org/pdf/2105.02457">arXiv:2105.02457</a>. Срок на одном месте три года: Wikipedia, «County magistrate» (<a href="https://www.wikipedia.com/wiki/Zhixian">ссылка</a>). <a class="back" href="#r22">↩</a></li>
+        <li id="n23">Квота 4:6 до 1655 года, квота 4:2:4 в 1652-1655 годах, «переводческие» экзамены для знаменных с 1651 по 1840 год: Wikipedia, «Imperial examination». <a href="https://en.wikipedia.org/wiki/Imperial_examination">en.wikipedia.org/wiki/Imperial_examination</a>. <a class="back" href="#r23">↩</a></li>
+        <li id="n24">Fairbank, J. K., цит. по: <a href="https://factsanddetails.com/china/cat2/4sub9/entry-5385.html">factsanddetails.com</a>: мальчик начинал лет в семь и примерно за шесть лет заучивал Четыре книги и Пять канонов, около 431 000 иероглифов. <a class="back" href="#r24">↩</a></li>
+        <li id="n25">Весной 1889 года «Пекинская газета» публиковала доклады о престарелых кандидатах: в Аньхое 35 старше 80 и 18 старше 90. Smith, A. H., <em>Chinese Characteristics</em>, гл. «Industry», с. 29 (по скану на Wikisource): <a href="https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3AChinese_Characteristics.djvu/37">ссылка</a>. <a class="back" href="#r25">↩</a></li>
+        <li id="n26">Доли цинских чиновников, получивших должность через экзамены, привилегию «инь» и покупку: <em>PLOS ONE</em> (2023), doi:10.1371/journal.pone.0289748, таблица 3: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10437944/table/pone.0289748.t003">ссылка</a>. <a class="back" href="#r26">↩</a></li>
+        <li id="n27">Указ 2 сентября 1905 года; Юань Шикай, Инь Чан и Чжан Чжидун названы главными сторонниками: Wikipedia, «Imperial examination». <a href="https://en.wikipedia.org/wiki/Imperial_examination">en.wikipedia.org/wiki/Imperial_examination</a>. <a class="back" href="#r27">↩</a></li>
+        <li id="n28">Bai, Y., Jia, R. (2016). <em>Econometrica</em> 84(2): 677-733: после отмены выросло участие в революционных организациях и число восстаний 1911 года там, где доля прошедших экзамены была выше. <a href="https://conference.nber.org/conf_papers/f78705/f78705.pdf">Рабочая версия</a>; краткое изложение: <a href="https://chinadatalab.ucsd.edu/viz-blog/vis1/">UCSD China Data Lab</a>. <a class="back" href="#r28">↩</a></li>
+        <li id="n29">Для Мин 47,5%, для Цин 19,1% цзиньши из семей без обладателей даже низшей степени в трех предыдущих поколениях. Ho, P. (1962), цит. по главе в Palgrave (doi:10.1057/9780230622418_2), где цифры даны со ссылкой на Ho (1964: 107-125): <a href="https://rd.springer.com/chapter/10.1057%252F9780230622418_2">ссылка</a>. <a class="back" href="#r29">↩</a></li>
+        <li id="n30">«Faking meritocracy in China 1700-1900», LSE Economic History blog, 15.02.2022 (<a href="https://blogs.lse.ac.uk/economichistory/2022/02/15/faking-meritocracy-in-china-1700-1900">ссылка</a>); статья в <em>Cambridge Core</em>, где автор прямо расходится с интерпретацией Хо (<a href="https://www.cambridge.org/core/product/6ACF959FC27EC0534A5D86B9B7D60BFC">ссылка</a>). <a class="back" href="#r30">↩</a></li>
+        <li id="n31">Конституция пяти властей предложена Сунь Ятсеном в 1906 году и реализована в 1928 году Гоминьданом: Britannica, «Five-Power Constitution» (<a href="https://www.britannica.com/event/Five-Power-Constitution">ссылка</a>). Подготовительное бюро Экзаменационного юаня создано в октябре 1928 года: Wikipedia, «Examination Yuan» (<a href="https://en.wikipedia.org/wiki/Examination_Yuan">ссылка</a>). <a class="back" href="#r31">↩</a></li>
+        <li id="n32">Элементы императорских экзаменов сохраняются при отборе на госслужбу в КНР и на Тайване: Wikipedia, «Imperial examination», вводный раздел. <a href="https://en.wikipedia.org/wiki/Imperial_examination">en.wikipedia.org/wiki/Imperial_examination</a>. <a class="back" href="#r32">↩</a></li>
+      </ol>
+    </section>
+
+    <section class="lit endnotes">
+      <h2>Источники</h2>
+
+      <h3>Первичные источники</h3>
+      <ol>
+        <li>«Лунь юй» (論語): Беседы и суждения Конфуция. Классический текст, V в. до н.э.</li>
+        <li>«Мэн-цзы» (孟子): труды Мэн-цзы. IV-III вв. до н.э.</li>
+        <li>«Да сюэ» (大學): Великое учение. Часть «Ли цзи», выделена Чжу Си (XII в.).</li>
+        <li>«Чжун юн» (中庸): Учение о середине. Часть «Ли цзи», выделена Чжу Си (XII в.).</li>
+        <li>Пятиканоние (五經): «И цзин», «Ши цзин», «Шу цзин», «Ли цзи», «Чуньцю».</li>
+        <li>Фан Бао (方苞, 1668-1749). «Циньдин Сышу вэнь» (欽定四書文): императорская антология багувэнь.</li>
+      </ol>
+
+      <h3>Вторичные источники</h3>
+      <ol>
+        <li>Elman, Benjamin A. (2000). <em>A Cultural History of Civil Examinations in Late Imperial China</em>. Berkeley: University of California Press.</li>
+        <li>Elman, Benjamin A. (2014). «Late Traditional Chinese Civilization in Motion, 1400-1900», в: <em>Motion and Knowledge in the Changing Early Modern World</em>. Springer.</li>
+        <li>Elman, Benjamin A. (2011). «Early Modern or Late Imperial Philology?», <em>Frontiers of History in China</em> 6(1): 3-25.</li>
+        <li>Ho, Ping-ti (1962). <em>The Ladder of Success in Imperial China: Aspects of Social Mobility, 1368-1911</em>. New York: Columbia University Press.</li>
+        <li>Bai, Ying; Jia, Ruixue (2016). «Elite Recruitment and Political Stability: The Impact of the Abolition of China's Civil Service Exam». <em>Econometrica</em> 84(2): 677-733.</li>
+        <li>Smith, Arthur H. (1890). <em>Chinese Characteristics</em>.</li>
+        <li>Miyazaki, Ichisada (1976). <em>China's Examination Hell: The Civil Service Examinations of Imperial China</em>. Trans. Conrad Schirokauer. New York: Weatherhill.</li>
+        <li>Man-Cheong, Iona (2004). <em>The Class of 1761: Examinations, the State and Elites in Eighteenth-Century China</em>. Stanford: Stanford University Press.</li>
+        <li>Lui, Adam Yuen-Chung (1974). «Syllabus of the Provincial Examination (hsiang-shih) under the Early Ch'ing (1644-1795)». <em>Modern Asian Studies</em> 8/3: 391-396.</li>
+        <li>Franke, Wolfgang (1960). <em>The Reform and Abolition of the Traditional Chinese Examination System</em>. Cambridge, MA: Harvard University, East Asian Research Center.</li>
+        <li>Шан Яньлю (1958). «Цин дай кэцзюй каоши шулу» (清代科舉考試述錄). Пекин.</li>
+        <li>Лю Чжаобинь (1977). «Циндай кэцзюй» (清代科舉). Тайбэй: Дунда тушу гунсы.</li>
+      </ol>
+    </section>
+
+    
+
+  </main>
+</div></div>
+</div>
+
+<div class="paper-view" id="cosmo-view">
+  <div class="paper-bar"><a href="#work"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg><span class="en">All research</span><span class="ru">Все исследования</span></a><small class="en">Written in Russian</small></div>
+  <div class="paper" id="cosmo-doc" lang="ru"><div class="page">  <header class="masthead">
+    <h1>Космополитическое мировоззрение «поколения 1.5»</h1>
+    <p class="sub">В какой степени эмиграция из СССР на рубеже 1980-х и 1990-х сформировала его во взрослом возрасте. На примере героев проекта «Рожденные в СССР»</p>
+    <div class="byline"><span>Макар Ивлев</span></div>
+  </header>
+
+  <main class="article">
+
+    <h2>Введение</h2>
+
+    <p>С февраля 2022 года всё больше людей эмигрируют из Российской Федерации, а число мигрирующих детей с родителями, что особенно важно для моего исследования, растет еще сильнее. Так, по данным исследования Relocost, более 40% уехавших из России с февраля 2022 года покидают страну вместе с семьями.</p>
+
+    <p>Но процессы массовой эмиграции из России не являются новым явлением демографии. Российская эмиграция выражается в определенных всплесках, волнах, вызванных теми или иными событиями, которые вынуждают подданных Российской империи, жителей СССР и граждан России покинуть страну. Существует множество различных классификаций этих волн: А. Ахиезера, П. Поляна, Н. Пушкарева и так далее. В рамках своего исследования, для определения периодов миграции и процессов, исследуемых мною, я опираюсь на статью С. М. Захарова «Эмиграция из России: особенности современной волны», в которой сопоставлены периодизации эмиграции разных авторов. Наиболее подходящей для моего исследования является классификация Дж. Хербста и С. Ерофеева, взятая из того же исследования С. М. Захарова, которая выделяет пять волн эмиграции.</p>
+
+    <ol class="plain">
+      <li><strong>Первая волна, «Белая» (1918-1924 гг.).</strong> Люди бежали от новой, советской власти: в основном члены Белого движения, сторонники царской власти.</li>
+      <li><strong>Вторая волна.</strong> Эмиграция времен Второй мировой войны (1941-1945 гг.).</li>
+      <li><strong>Третья волна.</strong> Советская еврейская эмиграция (1970-е-1980-е).</li>
+      <li><strong>Четвертая волна.</strong> Эмиграция перестройки и раннего постсоветского периода (1989-1999 гг.).</li>
+      <li><strong>Пятая волна, Putin Exodus</strong><sup class="fn"><a href="#cn1" id="cr1">1</a></sup> (2000-е). Обрела особый масштаб после 24 февраля 2022 года и 21 сентября 2022 года (объявление частичной мобилизации).</li>
+    </ol>
+
+    <p>Выбор этой классификации обусловлен следующими причинами:</p>
+
+    <ul class="plain">
+      <li>Четвертая волна в ней начинается с 1989 года, когда в СССР были сняты ограничения на выезд и эмиграция стала массовой. Благодаря этому дети, вывезенные из СССР на рубеже 1980-х и 1990-х годов, целиком относятся к одной волне, тогда как в классификациях, начинающих четвертую волну с распада СССР в 1991 году, эта группа оказывается разделенной между двумя волнами.</li>
+      <li>Классификация разграничивает еврейскую эмиграцию 1970-1980-х годов, проходившую при жестких ограничениях, и массовый выезд с конца 1980-х, когда страну покидали целые семьи вместе с детьми. Детский опыт миграции является объектом данного исследования.</li>
+      <li>Выделение современной волны (пятой) позволяет сопоставить опыт детей эмиграции рубежа 1980-х и 1990-х с опытом детей, уезжающих из России сегодня, что дает возможность продолжить исследование.</li>
+    </ul>
+
+    <p>Четвертая волна эмиграции (1989-1999 гг.) вызывает у меня особый интерес. Детям, которых родители увезли из СССР на рубеже 1980-х и 1990-х годов, сейчас 35-50 лет. На их примере уже можно увидеть, как эмиграция в детстве сказалась на взглядах человека во взрослом возрасте. Для детей, уехавших из России после 2022 года, такие последствия проявятся лишь через десятилетия, а опыт предыдущей волны позволяет сформулировать предположения о будущем нынешних детей с аргументацией из прошлого.</p>
+
+    <p>Основы мировоззрения человека закладываются в детстве, в процессе первичной социализации. Ребенок, который прошел ее сразу в двух странах, может вырасти космополитом, то есть человеком, который считает себя частью всего человечества, а не только одной нации, открыт другим культурам и не связывает свою идентичность только с одной страной. Но в науке нет единого мнения, происходит ли это на самом деле. Одни исследования, например исследование Штефана Мау, показывают, что жизнь в разных странах формирует космополитические взгляды, другие, наоборот, говорят об усилении национальной идентичности у мигрантов (А. Портес, Р. Румбаут). Для поколения, которое я исследую, этот вопрос особенно важен, ведь их первая родина, СССР, перестала существовать.</p>
+
+    <h3>Вопрос и цель</h3>
+
+    <p>Таким образом, в рамках своего исследования я ставлю следующий вопрос: в какой степени эмиграция из СССР на рубеже 1980-х и 1990-х сформировала космополитическое мировоззрение во взрослом возрасте у тех, кого увезли из страны в возрасте 6-12 лет?</p>
+
+    <p><strong>Цель исследования:</strong> определить степень сформированности космополитического мировоззрения во взрослом возрасте у людей, которых в возрасте 6-12 лет увезли из СССР на рубеже 1980-х и 1990-х, и выявить условия, от которых она зависит.</p>
+
+    <p>Возрастные рамки 6-12 лет соответствуют «поколению 1.5» в классификации Р. Румбаута: это дети, которые начали первичную социализацию на родине, а продолжили ее уже в новой стране. Ответ на этот вопрос будет получен в результате анализа эмпирических источников и интерпретации полученных данных с опорой на теоретические источники.</p>
+
+    <h3>Источники исследования</h3>
+
+    <p><strong>Эмпирические источники:</strong></p>
+    <ul class="plain">
+      <li>Документальный проект С. Мирошниченко «Рожденные в СССР», в котором одних и тех же людей снимают каждые семь лет. В исследовании используются серии о героях в 7, 14, 21 и 28 лет.</li>
+      <li>Статистические данные об эмиграции из СССР и постсоветских стран (М. Тольц, Центральное статистическое бюро Израиля).</li>
+      <li>Социологические исследования русскоязычных эмигрантов «поколения 1.5» (Л. Ременник и А. Прашизки, К. Амит, М. Лейбенсон), а также исследование Ш. Мау и его соавторов и опросы Хайфского университета.</li>
+    </ul>
+
+    <p><strong>Теоретические источники:</strong></p>
+    <ul class="plain">
+      <li>Теория первичной и вторичной социализации П. Бергера и Т. Лукмана.</li>
+      <li>Теория поколений К. Мангейма.</li>
+      <li>Понятие «поколение 1.5» Р. Румбаута и теория «реактивной этничности» А. Портеса и Р. Румбаута.</li>
+      <li>Теории космополитизма У. Бека, К. Э. Аппиа, С. Вертовца и Р. Коэна.</li>
+    </ul>
+
+    <h3>Гипотеза и задачи</h3>
+
+    <p>Моя гипотеза заключается в том, что эмиграция в детстве сформировала космополитическое мировоззрение лишь частично. Таким людям легче менять место жительства (в рамках всего мира) и они не считают одну страну единственной родиной, однако космополитические ценности (ощущение себя частью человечества, открытость другим культурам) у них не выражены. При этом у разных людей, которые уехали с родителями из СССР в детстве, космополитическое мировоззрение может быть сформировано в разной степени. Это зависит от того, укоренился ли человек в новой стране: создал ли семью, как прошел службу в армии, вошел ли в местное сообщество.</p>
+
+    <p><strong>Задачи исследования:</strong></p>
+    <ol class="plain">
+      <li>На основе теорий С. Вертовца, Р. Коэна и К. Э. Аппиа дать рабочее определение космополитического мировоззрения и выделить его признаки (1.1).</li>
+      <li>Проанализировать теоретические подходы к влиянию миграции и детской социализации на мировоззрение (1.2, 1.3).</li>
+      <li>Охарактеризовать масштаб и особенности эмиграции из СССР в 1989-1999 гг. (2.1).</li>
+      <li>Разработать шкалу оценки сформированности космополитического мировоззрения (2.2).</li>
+      <li>Оценить степень его сформированности у Лени в 14, 21 и 28 лет (2.3).</li>
+      <li>Сравнить Леню с Жанной, пережившей ту же эмиграцию, и с Антоном, не эмигрировавшим, чтобы выделить роль эмиграции и условий жизни в новой стране (2.4).</li>
+      <li>Сопоставить результаты с массовыми исследованиями «поколения 1.5» (2.5).</li>
+      <li>Проверить гипотезу и сделать «саммари» всего исследования (3).</li>
+    </ol>
+
+    <h2>1. Теоретические основы</h2>
+
+    <h3>1.1. Космополитическое мировоззрение и его составляющие</h3>
+
+    <p>Идея космополитизма появилась еще в античности: Диоген на вопрос, откуда он, отвечал, что он «гражданин мира». Но в современной социологии космополитизм понимают не как отказ от родины, а как особое отношение человека к миру и к другим людям. Так, К. Э. Аппиа показывает, что человек может любить свою страну и при этом быть открытым всему миру, и называет это «укорененным космополитизмом». С. Вертовец описывает космополитизм как сочетание установок, практик и навыков, которые человек приобретает в путешествиях, переездах, общении с людьми из других стран. Для моего исследования важно именно это разделение: человек может жить как космополит (легко переезжать, не держаться за одну страну), но при этом не думать как космополит. Поэтому в своем анализе я смотрю отдельно на поведение и отдельно на ценности.</p>
+
+    <p>Опираясь на работы С. Вертовца, Р. Коэна и К. Э. Аппиа, в рамках своего исследования под космополитическим мировоззрением я понимаю систему взглядов и связанного с ними поведения, при которой человек не связывает свою идентичность только с одной страной, воспринимает переезд и жизнь в разных странах как норму, считает себя частью всего человечества, а не только одной нации, и открыт другим культурам. Первые две черты описывают отношение человека к стране и месту жительства, последние две описывают его отношение к другим людям и культурам. Именно из этого определения я вывожу пять признаков, по которым анализирую героев (см. п. 2.2).</p>
+
+    <p>Необходимо уточнить, что такое определение не охватывает космополитизм полностью. С. Вертовец и Р. Коэн выделяют у этого понятия несколько измерений, в том числе политическое: поддержку международных институтов и идею прав, которые не зависят от гражданства. Кроме того, Вертовец относит к космополитизму навыки, например знание языков и умение ориентироваться в чужой культуре. В исследовании не анализируется политическое измерение, потому что герои фильма почти не говорят о международной политике и по их интервью его нельзя надежно оценить. Навыки частично учитываются в пятом признаке (см. п. 2.2).</p>
+
+    <h3>1.2. Делает ли миграция из человека космополита?</h3>
+
+    <p>У. Бек считает, что глобализация делает жизнь людей все более космополитичной, причем часто независимо от их желания. Это подтверждает и эмпирика: Ш. Мау и его соавторы по данным репрезентативного опроса жителей Германии (2006) показали, что люди с опытом жизни и связями за границей чаще придерживаются космополитических взглядов.</p>
+
+    <p>Но есть и противоположная точка зрения. А. Портес и Р. Румбаут описали «реактивную этничность»: это случай, когда мигранты сталкиваются с отвержением в новой стране, и их национальная или этническая идентичность не ослабевает, а усиливается. А Л. Ременник и А. Прашизки, изучавшие русскоязычную молодежь в Израиле, пишут о третьем варианте: такие люди не становятся ни космополитами, ни полностью израильтянами, а сохраняют двойную, гибридную идентичность. Вертовец подводит итог этому спору так: жизнь в диаспоре дает человеку потенциал для космополитизма, но не делает его космополитом автоматически.</p>
+
+    <h3>1.3. Почему формирование космополитизма важно именно в детском возрасте?</h3>
+
+    <p>Питер Бергер и Томас Лукман разделяют первичную и вторичную социализацию. В ходе первичной социализации, в детстве, человек получает свое первое представление о мире и о том, кто он такой, и это представление закрепляется особенно прочно. Вторичная социализация идет потом, через школу, армию, работу. У ребенка, которого увезли в другую страну, первичная социализация оказывается разделена между двумя обществами. Именно таких детей Р. Румбаут назвал «поколением 1.5»: это дети, переехавшие в новую страну в возрасте от 6 до 12 лет. Они уже не первое поколение мигрантов, как их родители, но и не второе, родившееся уже в новой стране.</p>
+
+    <p>Важно и то, какой именно была первая родина этих детей. В СССР официальной идеологией (по Конституции 1977 г.) был марксизм-ленинизм, который закреплял интернационализм, который, в свою очередь, объединял всех граждан под понятием «советский народ», следовательно, общность была выше национальностей. По Карлу Мангейму, поколение формируется общим историческим опытом в молодости. Для поколения, которое я исследую, таким опытом стал распад СССР: их первая, наднациональная родина исчезла и для тех, кто уехал, и для тех, кто остался.</p>
+
+    <h2>2. Эмпирическое исследование</h2>
+
+    <h3>2.1. Эмиграция рубежа 1980-х и 1990-х в статистике</h3>
+
+    <p>После того как в 1989 году в СССР сняли ограничения на выезд, эмиграция стала массовой. По данным М. Тольца, в 1989-2006 годах из СССР и постсоветских стран уехали около 1,6 млн евреев и членов их семей. Больше половины из них, около 979 тыс. человек (61%), переехали в Израиль, еще 325 тыс. в США и 219 тыс. в Германию. Только из России в 1989-2001 годах в Израиль уехали около 291 тыс. человек. В Израиле эту волну называют «Большой алией». Уезжали, как правило, целыми семьями, и решение принимали родители. Главными причинами были антисемитизм и экономический кризис конца перестройки. Именно так уехала и семья главного героя моего исследования, Лени.</p>
+
+    <p>При этом для части переехавших Израиль не стал последней страной. По данным Центрального статистического бюро Израиля, из 906 тыс. человек, приехавших из бывшего СССР в 1990-2001 годах, около 68 тыс. потом уехали из Израиля. А по данным К. Амит, среди тех, кто уезжает из Израиля, особенно много выходцев из бывшего СССР в возрасте 25-40 лет. Это важно для моего исследования, потому что Леня тоже совершил повторную эмиграцию и тоже в этом возрасте.</p>
+
+    <h3>2.2. Методы исследования</h3>
+
+    <p>Главным эмпирическим источником моего исследования является документальный проект С. Мирошниченко «Рожденные в СССР». В 1989-1990 гг. съемочная группа выбрала семилетних детей из разных республик и с тех пор снимает их каждые семь лет. Такой источник позволяет увидеть, как меняются взгляды одного и того же человека на протяжении всей жизни. В исследовании анализируются серии о героях в 7, 14, 21 и 28 лет. Основным персонажем из данного проекта для моего исследования является Леня. Его семья эмигрировала из Свердловска в Израиль в 1990 году, когда ему было семь лет, то есть он относится к четвертой волне и к «поколению 1.5». Для сравнения я беру его сестру-близнеца Жанну, которая пережила тот же самый переезд.</p>
+
+    <p>Высказывания героев я анализирую по пяти признакам космополитического мировоззрения. Первые три относятся к поведению (блок «Мобильность»), последние два к ценностям (блок «Ценности»):</p>
+
+    <ol class="plain">
+      <li>человек не считает одну страну своей единственной родиной;</li>
+      <li>воспринимает переезд в другую страну как норму, а не как потерю;</li>
+      <li>строит планы на будущее без привязки к одной стране;</li>
+      <li>считает себя частью человечества, а не только своей нации (например, думает о проблемах людей независимо от их национальности);</li>
+      <li>открыт другим культурам и людям, старается их понять.</li>
+    </ol>
+
+    <p>За полноценное наличие признака я ставлю 1 балл. 0,5 балла, если он проявляется неполно или противоречиво. 0, если его нет или герой говорит обратное. Максимум 5 баллов. Если человек набирает 4-5 баллов, то есть у него есть почти все признаки, это показывает сформированность космополитического мировоззрения. При сумме от 2 до 3,5 баллов оно сформировано частично. Если баллов меньше 2, оно не сформировано. В выводе по персонажу я смотрю не только на сумму, но и на то, какие именно признаки есть: одна и та же сумма может получиться и за счет поведения, и за счет ценностей.</p>
+
+    <p>Серия про семилетних персонажей не оценивается: в этом возрасте ребенок во многом повторяет слова родителей и учителей. Она нужна как точка отсчета, чтобы понять, с чего герои начинали. Нужно учитывать и ограничения источника. Фильм смонтирован режиссером, поэтому зрителям видны не все возможные интервью, а отобранные фрагменты. Кроме того, героев мало, поэтому выводы о поколении я проверяю по массовым социологическим исследованиям.</p>
+
+    <h3>2.3. Леня</h3>
+
+    <h4>7 лет</h4>
+
+    <p>Леня и его сестра-близнец Жанна родились в Свердловске (ныне Екатеринбург). Их отец, программист, решил увезти семью «из-за нарастающего антисемитизма и экономического хаоса». Сами дети уезжать не хотели: на вопрос о самом большом желании они отвечали «остаться здесь», потому что «бабушка остается одна». Друзьям они говорили, что едут в Америку (об этом они рассказали в фильме «14 лет»). Перед отъездом родители сводили детей в мавзолей, и на вопрос, кто такой Ленин, они ответили: «Вождь всей земли». Из этого видно две вещи. Во-первых, эмиграция для Лени была не выбором, а потерей: его увезли от бабушки и родного города. Во-вторых, его первая идентичность была советской и наднациональной: Ленин для него вождь не одной нации, а «всей земли».</p>
+
+    <h4>14 лет</h4>
+
+    <p>Через семь лет близнецы живут в поселке недалеко от арабской границы и говорят, что им там нравится: «Тут евреев не ненавидят». Но в Израиле они стали чужими уже по-другому: их называют русскими и говорят «Убирайтесь в Россию», потому что они «говорят на другом языке». В СССР они были евреями, в Израиле стали «русскими». Это и есть двойная идентичность, о которой пишут Ременник и Прашизки, причем дети ее не выбирали, ее навязали снаружи. Уже в 14 лет жизнь Лени проходит в условиях возможного военного конфликта: в доме есть бомбоубежище, в школу его возит бронированный автобус. Он сам говорит: «Война, я думаю, будет… через четыре года». Это предсказание сбылось: в 2000 году началась вторая интифада<sup class="fn"><a href="#cn2" id="cr2">2</a></sup>. Израиль для него в этом возрасте страна, где его не ненавидят как еврея, но и до конца не принимают за своего.</p>
+
+    <h4>21 год</h4>
+
+    <p>Леня служит третий год в спецподразделении в Хевроне, на палестинских территориях. Я ожидал, что армия, один из сильнейших агентов вторичной социализации, сделает его израильскую идентичность сильнее. Но на вопрос, зачем он пошел в армию, Леня отвечает совсем не про долг перед страной: «Даже если я не захочу жить в этой стране, я всегда буду знать, что я смогу сюда вернуться. Я этого заслужил». Службу он описывает как работу: «ты просто работаешь как робот». А его мечта после армии связана вообще с третьей страной: «Я построю себе где-нибудь домик где-то у озера, около Новой Зеландии… Там свобода и тишина».</p>
+
+    <p>То есть уже в 21 год Израиль для Лени не единственная родина, а страна, в которую он «заработал» право вернуться. Его отношение к стране прагматичное. При этом в его словах уже появляется взгляд шире своей стороны конфликта: «Любой солдат может взять и решить застрелить… президента палестинского - и все, и война. На каждом человеке с оружием… такая ответственность».</p>
+
+    <h4>28 лет</h4>
+
+    <p>Леня уже три года живет в Аргентине, то есть уехал из Израиля примерно в 25 лет. Об армии он теперь говорит так: «И только тогда ты по-настоящему понимаешь, что ты проиграл эти три года, воевать за эти дурацкие религиозные драчки». О возвращении он больше не думает: «Из Израиля я уехал навсегда… в Израиль жить я не вернусь». При этом и российским гражданином он себя не считает. Самая важная сцена фильма для моего исследования связана со свидетельством о рождении. Чтобы восстановить его, Леня пошел в российское посольство: «Меня посмотрели, сказали: „Вы гражданин России?“ Я сказал: „Нет“… Семьсот долларов столько мне стоило опять родиться в Свердловске… За восемьсот можно было и в Украине родиться. Это мы, рожденные в СССР». Из Израиля он уехал навсегда, гражданином России не является, а о себе говорит через страну, которой больше нет.</p>
+
+    <p>В 28 лет у Лени появляются и мысли о людях вообще, а не только о «своих». Он говорит, что «не может быть честный мир, когда столько бедных людей живут вокруг», и что свою «маленькую помощь» миру видит в том, чтобы усыновить мальчика из бедного района. О будущей семье он шутит: «Жена будет из Бразилии». Но его открытость новой культуре не полная. Он три года пытается понять аргентинцев, которые «счастливее, чем все миллионеры», и признается: «Я еще не такой, как они». И еще он говорит: «Во всех моих прогулках по миру я понял, что я люблю животных больше, чем людей», а после армии, по его словам, он «немножко перестал чувствовать».</p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <caption>Таблица 1. Оценка Лени по шкале космополитического мировоззрения</caption>
+        <thead><tr><th>Признак</th><th class="num">14 лет</th><th class="num">21 год</th><th class="num">28 лет</th></tr></thead>
+        <tbody>
+          <tr><td>Не считает одну страну своей единственной родиной</td><td class="num">0,5</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td>Воспринимает переезд в другую страну как норму, а не как потерю</td><td class="num">0</td><td class="num">0,5</td><td class="num">1</td></tr>
+          <tr><td>Строит планы на будущее без привязки к одной стране</td><td class="num">0</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td>Считает себя частью человечества, а не только своей нации</td><td class="num">0</td><td class="num">0,5</td><td class="num">1</td></tr>
+          <tr><td>Открыт другим культурам и людям, старается их понять</td><td class="num">0</td><td class="num">0</td><td class="num">0,5</td></tr>
+          <tr class="sub"><td>Мобильность (из 3)</td><td class="num">0,5</td><td class="num">2,5</td><td class="num">3</td></tr>
+          <tr class="sub"><td>Ценности (из 2)</td><td class="num">0</td><td class="num">0,5</td><td class="num">1,5</td></tr>
+          <tr class="sum"><td>Итого (из 5)</td><td class="num">0,5</td><td class="num">3</td><td class="num">4,5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>В 14 лет Леня получает 0,5 балла только за первый признак: он уже живет между двумя идентичностями (еврей в СССР, русский в Израиле), но не выбирает это сам, идентичность предписана обществом. О новом переезде и о людях за пределами своей стороны конфликта он не говорит, а арабов косвенно упоминает только как источник опасности, поэтому остальные признаки оценены в 0.</p>
+
+    <p>В 21 год первый и третий признаки получают по 1 баллу: Леня прямо говорит, что жизнь в Израиле его не очень устраивает, мечтая о Новой Зеландии («Я построю себе где-нибудь домик у озера, около Новой Зеландии»). Второй признак оценен в 0,5, потому что переезд пока только в мечтах, но прослеживается, что в возможном переезде он не видит никаких потерь, наоборот, видя лишь свободу и счастливое будущее. Четвертый признак тоже 0,5: слова об ответственности солдата показывают взгляд шире своей стороны, но он еще целиком внутри военной логики.</p>
+
+    <p>В 28 лет все три признака мобильности оценены в 1: он сам уехал во вторую страну, называет это «поехал гулять» и строит планы без привязки к Израилю или России. Четвертый признак оценен в 1, потому что он отвергает войну за «религиозные драчки» и думает о бедных людях независимо от их национальности. Пятый признак только 0,5: он старается понять аргентинцев, но сам говорит, что не стал таким, как они, и что любит животных больше, чем людей.</p>
+
+    <p>Итого в 28 лет у Лени 4,5 балла из 5, то есть космополитическое мировоззрение по моей шкале сформировано. Важна и последовательность: сначала, уже в 21 год, у него появляется готовность уехать, и только потом, после второго переезда, появляется взгляд поверх наций. При этом его космополитизм вырастает не из восторга перед другими культурами, а из разочарования: в армии, в религиозном конфликте, в жизненном сценарии, который ему предлагала страна. Это совпадает с мыслью Бека о том, что космополитизация часто происходит с человеком не по его выбору.</p>
+
+    <p>Чтобы понять, связан ли космополитизм Лени именно с детской эмиграцией, я сравниваю его с сестрой Жанной, у которой был тот же переезд, и с Антоном, который не эмигрировал. Баллы даны по серии «28 лет».</p>
+
+    <h3>2.4. Леня, Жанна и Антон</h3>
+
+    <p><strong>Жанна.</strong> Жанна, сестра-близнец Лени: у них один возраст, одна семья, один переезд и оба служили в израильской армии. Но результат противоположный. Об армии Жанна говорит: «Мне кажется, что это был лучший период моей жизни… все два года армии я там цвела». В 28 лет у нее есть молодой человек Шимон, который соблюдает субботу, и Жанна соблюдает ее вместе с ним, «потому что я уважаю его и его мнение». О будущем она говорит: «Я бы хотела растить своих детей здесь, в Израиле». А когда приезжает к брату в Аргентину, то критикует местную молодежь и говорит: «Я с этим не согласна, поэтому я так жить не буду». По признакам мобильности у нее 0 баллов: ее родина и будущее связаны с Израилем. По ценностям у нее 1 балл: она уважает чужую веру и говорит, что «если верить, ты веришь в людей», но аргентинский уклад отвергает. Итого 1 балл из 5, космополитическое мировоззрение не сформировано. Жанна не стала космополитом, она стала израильтянкой.</p>
+
+    <p>Разница между близнецами видна в трех вещах:</p>
+    <ul class="plain">
+      <li><strong>Армия.</strong> Для Жанны это лучшее время, для Лени, который служил в спецподразделении и попадал под обстрелы, «проигранные три года». Один и тот же агент социализации сработал по-разному.</li>
+      <li><strong>Семья.</strong> У Жанны есть партнер и планы на детей в Израиле, у Лени семьи нет.</li>
+      <li><strong>Религия.</strong> Жанна вместе с Шимоном соблюдает Шаббат, а Леня называет конфликт между арабами и израильтянами «дурацкими религиозными драчками». Интересно, что это совпадает с выводом К. Амит: еврейская идентичность и религиозность уменьшают желание выходцев из СССР уехать из Израиля.</li>
+    </ul>
+
+    <p><strong>Антон.</strong> Это контрольный герой: он вырос в Москве и никуда не эмигрировал. Как и Леня, он разочарован в своей стране: «У нас такая страна, как матрешка: внешне очень красиво все это подано, но чем ты глубже в этих матрешек залезаешь, тем они более прогнившие». Но из этого разочарования он уходит не в другую страну, а в семью: «У меня есть маленькое мое общество, моей семьи». По мобильности у него 0 баллов, по ценностям 1 (он отдает около восьми процентов зарплаты на благотворительность и работает в русской редакции американского журнала). Сравнение с Антоном показывает, что разочарование само по себе не делает человека космополитом. У Лени оно ведет к космополитизму, потому что связь с одной родиной у него уже была разорвана эмиграцией в детстве.</p>
+
+    <p>Таким образом, у близнецов при одинаковой эмиграции получились противоположные результаты: Леня стал космополитом (4,5 балла), а Жанна израильтянкой (1 балл). У Антона, который остался в России и тоже разочарован в своей стране, 1 балл. Значит, эмиграция в детстве создает возможность стать космополитом, но не гарантирует этого, а одного разочарования без эмиграции недостаточно.</p>
+
+    <h3>2.5. Леня: уникальный случай или типичная история поколения?</h3>
+
+    <p>По двум героям нельзя судить о целом поколении, поэтому я сравниваю результаты с массовыми исследованиями русскоязычных эмигрантов. Так, Л. Ременник и А. Прашизки опросили 650 человек из «поколения 1.5» в Израиле и сделали вывод: даже хорошо интегрированные люди сохраняют гибридную, русско-израильскую идентичность. Это видно и на примере Жанны и Лени, которых в 14 лет в Израиле называют «русскими». Путь Лени тоже схож с иными примерами и, можно сказать, относится к тенденции. По данным К. Амит, Израиль часто покидают выходцы из СССР в возрасте 25-40 лет, а еврейская идентичность и религиозность, наоборот, удерживают людей в стране. М. Лейбенсон и ее соавторы показали, что те, кого детьми привезли в Израиль, после второй эмиграции становятся «прагматичными мигрантами». Таким Леня и выглядит в 21 год, но к 28 у него появляются мысли о честном мире и бедных людях, то есть уже не только прагматика.</p>
+
+    <p>Путь Жанны совпадает с опросами Хайфского университета: за 12 лет доля русскоязычных иммигрантов, которые чувствуют себя в Израиле «дома», выросла с 53% до 84%, а доля готовых жить рядом с арабом-мусульманином упала примерно с каждого пятого до 7%. Значит, укоренение часто идет вместе с закрытостью к «чужим». Правда, эти опросы касаются всех иммигрантов, а не только привезенных детьми.</p>
+
+    <p>Третий путь, реактивную этничность, тоже описывают Ременник и Прашизки: опыт исключения усиливает «русскую» идентичность. У близнецов он не стал главным, хотя в 14 лет им говорили «Убирайтесь в Россию».</p>
+
+    <h2>3. Заключение</h2>
+
+    <p>В своем исследовании я отвечал на вопрос, в какой степени эмиграция из СССР на рубеже 1980-х и 1990-х сформировала космополитическое мировоззрение во взрослом возрасте у тех, кого увезли из страны в возрасте 6-12 лет. Анализ показал, что однозначного ответа нет: у близнецов Лени и Жанны, которых увезли из СССР в одном возрасте и в одной семье, степень сформированности космополитического мировоззрения оказалась противоположной: 4,5 балла из 5 у Лени и 1 балл у Жанны.</p>
+
+    <p>Из этого я делаю вывод, что эмиграция в детстве сама по себе не делает человека космополитом. Она разрывает связь с единственной родиной, а дальше все зависит от того, что происходит с человеком в новой стране. Я выделил три возможных пути. Два из них видны у Лени и Жанны, а третий описан в социологических исследованиях поколения:</p>
+
+    <ol class="plain">
+      <li>Если человек укореняется в новой стране (семья, религия, хороший опыт армии), у него формируется новая национальная идентичность, как у Жанны.</li>
+      <li>Если новая страна его отвергает, усиливается старая идентичность. У близнецов этого пути нет, но его описывают исследования поколения (реактивная этничность у Портеса и Румбаута, Ременник и Прашизки).</li>
+      <li>Если человек разочаровался в национальном проекте новой страны и его ничего там не держит, он уезжает снова и становится космополитом, как Леня.</li>
+    </ol>
+
+    <p>При этом разочарование без эмиграции, как у Антона, к космополитизму не ведет. Все три пути подтверждаются и данными социологических исследований поколения.</p>
+
+    <p>Моя гипотеза подтвердилась частично. Верно, что эмиграция в детстве скорее формирует готовность менять страну, чем ценности, и что результат зависит от укоренения в новой стране. Но у Лени к 28 годам появляются и космополитические ценности, чего я не ожидал. Интересно, что эти ценности выросли не из открытости другим культурам, а из разочарования, поэтому такой космополитизм можно назвать «космополитизмом разочарования». Однако причинность нельзя доказать полностью: на жизнь человека влияют характер, семья и случай, и даже у близнецов из одной семьи результат оказался противоположным.</p>
+
+    <p>Опыт четвертой волны позволяет сделать предположения о детях, которых увезли из России после 2022 года. Многие из них сейчас находятся в том же возрасте первичной социализации, в котором Леня и Жанна были в 1990 году. Если выводы моего исследования верны, то сам переезд не сделает их космополитами. Важнее будет то, укоренятся ли они в новой стране: войдут ли в местное сообщество, захотят ли связать с ней свое будущее. Но есть и важное отличие: их первая родина, в отличие от СССР, продолжает существовать, а связь с ней сохраняется через интернет и родственников. Поэтому их путь может отличаться от пути детей 1990-х. Проверить это можно будет только через 15-20 лет, и в этом я вижу направление для продолжения исследования.</p>
+
+    <section class="endnotes" id="cnotes">
+      <h2>Примечания</h2>
+      <ol>
+        <li id="cn1">Putin Exodus (др.-греч. exodus, «исход»; дословно «Путинский исход»): термин, установленный Дж. Хербстом и С. Ерофеевым, обозначающий многолетнюю и масштабную утечку человеческого капитала (преимущественно образованных, молодых и профессионально активных граждан) из России с момента прихода к власти Владимира Путина в 2000 году. <a class="back" href="#cr1">↩</a></li>
+        <li id="cn2">Интифада (арабск. «избавление», «тряска», «восстание»): вооруженное восстание палестинских арабов на Западном берегу реки Иордан и в секторе Газа. <a class="back" href="#cr2">↩</a></li>
+      </ol>
+    </section>
+
+    <section class="lit endnotes">
+      <h2>4. Источники</h2>
+      <ol>
+        <li>Мирошниченко, Сергей, реж. <em>Рождённые в СССР</em>. Документальный цикл. Москва: Студия «Остров», 1991-2012.</li>
+        <li>Бек, Ульрих. <em>Космополитическое мировоззрение</em>. Москва: Центр исследований постиндустриального общества, 2008.</li>
+        <li>Бергер, Питер, и Томас Лукман. <em>Социальное конструирование реальности: Трактат по социологии знания</em>. Перевод Е. Руткевич. Москва: Медиум, 1995.</li>
+        <li>Захаров, Сергей. «Эмиграция из России: особенности современной волны». <em>Известия Иркутского государственного университета. Серия: Политология. Религиоведение</em> 52 (2025): 61-79. <a href="https://cyberleninka.ru/article/n/emigratsiya-iz-rossii-osobennosti-sovremennoy-volny">cyberleninka.ru</a>.</li>
+        <li>«Куда уехали россияне в 2025-2026: статистика и реальные данные». Relocost, 13 июля 2026. <a href="https://relocost.ru/blog/kuda-ukhali-rossiyane-statistika-2025-2026">relocost.ru</a>.</li>
+        <li>Мангейм, Карл. «Проблема поколений». <em>Новое литературное обозрение</em>, № 30 (1998): 7-47.</li>
+        <li>Amit, Karin. «Identity, Belonging and Intentions to Leave of First and 1.5 Generation FSU Immigrants in Israel». <em>Social Indicators Research</em> 139, no. 3 (2018): 1219-35. <a href="https://doi.org/10.1007/s11205-017-1758-2">doi.org/10.1007/s11205-017-1758-2</a>.</li>
+        <li>Appiah, Kwame Anthony. <em>Cosmopolitanism: Ethics in a World of Strangers</em>. New York: W. W. Norton, 2006.</li>
+        <li>Jeffay, Nathan. «Israeli Russians Are More Anti-Arab: Poll». <em>Jewish Chronicle</em>, July 14, 2011. <a href="https://www.thejc.com/news/israel/israeli-russians-are-more-anti-arab-poll-1.25208">thejc.com</a>.</li>
+        <li>Leybenson, Maria, Mary Gutman, and Miri Yemini. «Crossing the Borders: Dynamic Identity Variations of Former Israeli Russian-Speaking Migrants of the 1.5 Generation». <em>Journal of Borderlands Studies</em> 39, no. 3 (2024): 495-512. <a href="https://doi.org/10.1080/08865655.2022.2151033">doi.org/10.1080/08865655.2022.2151033</a>.</li>
+        <li>Mau, Steffen, Jan Mewes, and Ann Zimmermann. «Cosmopolitan Attitudes through Transnational Social Practices?». <em>Global Networks</em> 8, no. 1 (2008): 1-24. <a href="https://doi.org/10.1111/j.1471-0374.2008.00183.x">doi.org/10.1111/j.1471-0374.2008.00183.x</a>.</li>
+        <li>«News Brief». Jewish Telegraphic Agency, January 23, 2004. <a href="https://www.jta.org/archive/immigrants-from-the-former-soviet-union-left-israel">jta.org</a>.</li>
+        <li>Remennick, Larissa, and Anna Prashizky. «Generation 1.5 of Russian Israelis: Integrated but Distinct». <em>Journal of Modern Jewish Studies</em> 18, no. 3 (2019): 263-81. <a href="https://doi.org/10.1080/14725886.2018.1537212">doi.org/10.1080/14725886.2018.1537212</a>.</li>
+        <li>Tolts, Mark. «Post-Soviet Aliyah and Jewish Demographic Transformation». Paper presented at the Fifteenth World Congress of Jewish Studies, Jerusalem, August 2-6, 2009. <a href="https://archive.jpr.org.uk/download?id=3233">archive.jpr.org.uk</a>.</li>
+        <li>Vertovec, Steven. «Cosmopolitanism in Attitude, Practice and Competence». MMG Working Paper 09-08. Göttingen: Max Planck Institute for the Study of Religious and Ethnic Diversity, 2009. <a href="https://pure.mpg.de/pubman/item/item_1126666_4/component/file_2057822/WP_09-08_Vertovec_Cosmopolitanism.pdf">pure.mpg.de</a>.</li>
+      </ol>
+    </section>
+
+  </main>
+</div></div>
+</div>
+
+
+<footer class="foot in">
+  <p class="foot-big rv" aria-hidden="true"><span class="en">Makar Ivlev</span><span class="ru">Макар Ивлев</span></p>
+  <div class="foot-in">
+    <span><span class="en">© 2026 Makar Ivlev</span><span class="ru">© 2026 Макар Ивлев</span></span>
+    <a href="#top"><span class="en">Back to top</span><span class="ru">Наверх</span></a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  // Сюда добавляются описание о себе и контакты.
+  // about: абзацы через пустую строку. Пока пусто, раздел «Обо мне» скрыт.
+  // contacts: { label: {en:'Email', ru:'Почта'}, value: 'name@mail.com', href: 'mailto:name@mail.com' }
+  var SITE = {
+    photo: 'photo.webp',
+    about: {
+      en: 'I was born on Sakhalin, an island closer to Tokyo than to Moscow.\n\nGrowing up that close to a border makes you wonder who actually decides things between countries. That\'s how I ended up spending evenings reading UN Security Council records and Model UN briefs instead of sleeping.',
+      ru: 'Я родился на Сахалине, острове, который ближе к Токио, чем к Москве.\n\nКогда растёшь так близко к границе, начинаешь думать о том, кто на самом деле решает вопросы между странами. Так я и стал проводить вечера за протоколами Совбеза ООН и материалами Моделей ООН вместо сна.'
+    },
+    education: {
+      school: { en: 'Letovo School, Moscow', ru: 'Школа «Летово», Москва' },
+      when: { en: 'High school', ru: 'Старшая школа' },
+      track: { en: 'Social sciences and humanities track: history, social studies and law', ru: 'Социально-гуманитарный профиль: история, обществознание и право' }
+    },
+    // языки: level по шкале CEFR (A1–C2) или 'native'
+    languages: [
+      { en: 'Russian', ru: 'Русский', self: 'Русский', level: 'native' },
+      { en: 'English', ru: 'Английский', self: 'English', level: 'C1' },
+      { en: 'Chinese', ru: 'Китайский', self: '中文', level: 'B1' },
+      { en: 'Korean', ru: 'Корейский', self: '한국어', level: 'A2' }
+    ],
+    contacts: [
+      { label: { en: 'Message me on Telegram', ru: 'Написать в Telegram' }, value: '@fkealcb', href: 'https://t.me/fkealcb' }
+    ]
+  };
+
+  var doc = document, root = doc.documentElement, body = doc.body, top = doc.getElementById('nav');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function bi(tag, cls, en, ru) { var e = el(tag, cls); e.appendChild(el('span', 'en', en)); e.appendChild(el('span', 'ru', ru)); return e; }
+
+  // фото
+  var portrait = doc.getElementById('portrait'), pimg;
+  if (SITE.photo) { pimg = new Image(); pimg.alt = ''; pimg.decoding = 'async'; pimg.src = SITE.photo; portrait.appendChild(pimg); }
+
+  // о себе
+  if (SITE.about.en || SITE.about.ru) {
+    var sec = el('section', 'sec in'); sec.id = 'about';
+    var hd = el('div', 'sec-head'); hd.appendChild(bi('h2', 'title rv', 'About', 'Обо мне'));
+    var col = el('div', 'about-text rv');
+    ['en', 'ru'].forEach(function (lg) {
+      var src = SITE.about[lg] || SITE.about.en || SITE.about.ru;
+      src.split(/\n\s*\n/).forEach(function (para) { if (para.trim()) col.appendChild(el('p', lg, para.trim())); });
+    });
+    hd.appendChild(col); sec.appendChild(hd);
+    // учёба
+    if (SITE.education) {
+      var E = SITE.education, ew = el('div', 'lngs');
+      ew.appendChild(bi('h3', 'lngs-h rv', 'Education', 'Учёба'));
+      var eu = el('ul', 'lng-list'), eli = el('li', 'edu rv');
+      eli.appendChild(bi('b', 'edu-name', E.school.en, E.school.ru));
+      eli.appendChild(bi('span', 'edu-when', E.when.en, E.when.ru));
+      eli.appendChild(bi('p', 'edu-track', E.track.en, E.track.ru));
+      eu.appendChild(eli); ew.appendChild(eu); sec.appendChild(ew);
+    }
+    // языки
+    if (SITE.languages && SITE.languages.length) {
+      var CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+      var lw = el('div', 'lngs');
+      lw.appendChild(bi('h3', 'lngs-h rv', 'Languages', 'Языки'));
+      var ul = el('ul', 'lng-list');
+      SITE.languages.forEach(function (L, k) {
+        var native = L.level === 'native', n = native ? 6 : CEFR.indexOf(L.level) + 1;
+        var li = el('li', 'lng rv'); li.style.setProperty('--d', (k * 0.08) + 's');
+        var name = el('div', 'lng-name'); name.appendChild(bi('b', '', L.en, L.ru));
+        var self = el('span', 'lng-self' + (L.self === L.en ? ' ru' : L.self === L.ru ? ' en' : ''), L.self); self.lang = { 'Русский': 'ru', 'English': 'en', '中文': 'zh', '한국어': 'ko' }[L.self] || ''; self.setAttribute('aria-hidden', 'true'); name.appendChild(self);
+        var bar = el('div', 'lng-bar'); bar.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < 6; i++) { var s = el('i'); if (i < n) s.className = 'f'; s.style.setProperty('--j', i); bar.appendChild(s); }
+        var lvl = native ? bi('span', 'lng-lvl', 'Native', 'Родной') : el('span', 'lng-lvl', L.level);
+        li.appendChild(name); li.appendChild(bar); li.appendChild(lvl); ul.appendChild(li);
+      });
+      lw.appendChild(ul); sec.appendChild(lw);
+    }
+    doc.getElementById('aboutMount').appendChild(sec);
+    doc.getElementById('navAbout').hidden = false;
+  }
+
+  // контакты
+  var navContact = doc.getElementById('navContact');
+  if (SITE.contacts.length) {
+    var s2 = el('section', 'sec in'); s2.id = 'contact';
+    var h2w = el('div', 'sec-head'); h2w.appendChild(bi('h2', 'title rv', 'Contact', 'Контакты'));
+    h2w.appendChild(bi('p', 'rv', 'For internships, research or Model UN, write to me.', 'По стажировкам, исследованиям или Моделям ООН пишите.'));
+    var list = el('div', 'contacts');
+    SITE.contacts.forEach(function (c) {
+      var row = el(c.href ? 'a' : 'div', 'ct rv'); if (c.href) { row.href = c.href; if (/^https?:/.test(c.href)) { row.target = '_blank'; row.rel = 'noopener'; } }
+      row.appendChild(bi('small', '', c.label.en, c.label.ru)); row.appendChild(el('span', '', c.value));
+      if (c.href) row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>');
+      list.appendChild(row);
+    });
+    s2.appendChild(h2w); s2.appendChild(list); doc.getElementById('contactMount').appendChild(s2);
+  } else if (navContact) { navContact.remove(); }
+
+  // имя по буквам
+  if (root.getAttribute('data-lang') === 'ru') doc.title = 'Макар Ивлев';
+  var nn = { en: 0, ru: 0 };
+  doc.querySelectorAll('[data-split]').forEach(function (w) {
+    var lg = w.classList.contains('ru') ? 'ru' : 'en', t = w.textContent; w.textContent = '';
+    for (var k = 0; k < t.length; k++) { var s = el('span', 'ch', t[k]); s.style.setProperty('--i', nn[lg]++); s.setAttribute('aria-hidden', 'true'); w.appendChild(s); }
+  });
+
+  // бегущая строка: дублируем содержимое для бесшовного круга
+  var tr = doc.getElementById('ticker'); tr.innerHTML += tr.innerHTML;
+  // при наведении строка плавно тормозит, после ухода курсора так же плавно разгоняется
+  var tAnim = null, tTarget = 1, tRate = 1, tRun = false;
+  function tStep() { tRate += (tTarget - tRate) * 0.06; if (Math.abs(tTarget - tRate) < 0.002) tRate = tTarget; tAnim.playbackRate = tRate; if (tRate !== tTarget) requestAnimationFrame(tStep); else tRun = false; }
+  function tGo(v) { if (!tAnim && tr.getAnimations) tAnim = tr.getAnimations()[0] || null; if (!tAnim || reduce) return; tTarget = v; if (!tRun) { tRun = true; requestAnimationFrame(tStep); } }
+  tr.parentNode.addEventListener('pointerenter', function () { tGo(0.12); });
+  tr.parentNode.addEventListener('pointerleave', function () { tGo(1); });
+
+  // язык
+  // тема: круг новой темы расходится от кнопки
+  var themeBtn = doc.getElementById('themeBtn');
+  function syncTheme() { themeBtn.setAttribute('aria-pressed', root.getAttribute('data-site-theme') === 'dark' ? 'true' : 'false'); }
+  syncTheme();
+  themeBtn.addEventListener('click', function (e) {
+    var dark = root.getAttribute('data-site-theme') !== 'dark';
+    function apply() { if (dark) root.setAttribute('data-site-theme', 'dark'); else root.removeAttribute('data-site-theme'); syncTheme(); }
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (err) {}
+    if (reduce || !doc.startViewTransition) { apply(); return; }
+    var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-swapping');
+    var vt = doc.startViewTransition(apply);
+    vt.ready.then(function () {
+      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(function () {});
+    vt.finished.finally(function () { root.classList.remove('theme-swapping'); });
+  });
+
+  doc.getElementById('langBtn').addEventListener('click', function () {
+    var next = root.getAttribute('data-lang') === 'en' ? 'ru' : 'en';
+    function apply() { root.setAttribute('data-lang', next); root.lang = next; doc.title = next === 'ru' ? 'Макар Ивлев' : 'Makar Ivlev'; }
+    if (!reduce && doc.startViewTransition) doc.startViewTransition(apply); else apply();
+    try { localStorage.setItem('lang', next); } catch (e) {}
+  });
+
+  // меню на телефоне
+  var menuBtn = doc.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); var o = top.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  doc.addEventListener('click', function (e) { if (!top.contains(e.target) || e.target.closest('.links a')) { top.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+  // плавная прокрутка
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+  function scrollToEl(t, instant) {
+    var y = t ? t.getBoundingClientRect().top + window.scrollY - (t.id === 'top' ? 0 : 8) : 0;
+    if (instant) { window.scrollTo({ top: y, behavior: 'instant' }); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); return; }
+    if (lenis) lenis.scrollTo(y, { duration: 1.3 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  // шапка: фон после начала прокрутки, прячется вниз, возвращается вверх
+  var lastY = 0;
+  function onScroll() {
+    var y = window.scrollY;
+    top.classList.toggle('solid', y > 8);
+    if (!top.classList.contains('open')) top.classList.toggle('hide', y > 220 && y > lastY + 2);
+    if (y < lastY - 2) top.classList.remove('hide');
+    lastY = y;
+    if (pimg && body.getAttribute('data-view') === 'home') { var r = portrait.getBoundingClientRect(); var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; pimg.style.transform = 'translateY(' + (p * -5).toFixed(2) + '%)'; }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // появление блоков при прокрутке
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+  function watch() {
+    doc.querySelectorAll('.rv:not(.on), .hero:not(.on), .portrait:not(.on)').forEach(function (x) { if (io && !reduce) io.observe(x); else x.classList.add('on'); });
+  }
+  watch();
+  // запасной путь: если что-то не появилось за 2.5 секунды после загрузки и уже на экране, показываем
+  setTimeout(function () { doc.querySelectorAll('.rv:not(.on), .hero:not(.on), .portrait:not(.on)').forEach(function (x) { if (x.getBoundingClientRect().top < innerHeight) x.classList.add('on'); }); }, 2500);
+
+  // свет за курсором на главной работе
+  var feat = doc.getElementById('feature');
+  feat.addEventListener('pointermove', function (e) { var r = feat.getBoundingClientRect(); feat.style.setProperty('--mx', (e.clientX - r.left) + 'px'); feat.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+
+  // подсветка текущего раздела
+  var links = [].slice.call(doc.querySelectorAll('.links a[data-sec]'));
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.dataset.sec === e.target.id); }); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['about', 'mun', 'work', 'contact'].forEach(function (id) { var x = doc.getElementById(id); if (x) so.observe(x); });
+  }
+
+  // три вида: главная и две статьи, через #hash, смена с мягким переходом
+  function viewFor(h) {
+    if (h === 'cosmo' || h === 'cnotes' || /^c[nr]\d{1,2}$/.test(h)) return 'cosmo';
+    if (h === 'keju' || h === 'notes' || /^(n|r)\d{1,2}$/.test(h) || /^s[1-7]$/.test(h)) return 'keju';
+    return 'home';
+  }
+  var first = true;
+  function route() {
+    var h = location.hash.replace('#', '');
+    var next = viewFor(h), now = body.getAttribute('data-view'), changed = now !== next;
+    function run() {
+      body.setAttribute('data-view', next); top.classList.remove('open'); top.classList.remove('hide');
+      if (lenis) lenis.resize();
+      if (next !== 'home') {
+        var t = (h !== next) && doc.getElementById(h);
+        if (t) scrollToEl(t, changed); else if (changed || h === next) scrollToEl(null, true);
+      } else {
+        var t2 = (h && h !== 'top') ? doc.getElementById(h) : null;
+        if (changed) { if (t2) scrollToEl(t2, true); else scrollToEl(null, true); watch(); }
+        else if (!first) scrollToEl(t2 || doc.getElementById('top'), false);
+      }
+    }
+    if (changed && !first && !reduce && doc.startViewTransition) doc.startViewTransition(run); else run();
+    first = false;
+    if (!doc.startViewTransition) root.classList.add('novt');
+  }
+  window.addEventListener('hashchange', route);
+  // повторный клик по той же ссылке на главной тоже прокручивает
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (location.hash.slice(1) === h && viewFor(h) === 'home' && body.getAttribute('data-view') === 'home') { e.preventDefault(); scrollToEl(doc.getElementById(h) || doc.getElementById('top'), false); }
+  });
+  route();
+})();
+</script>
+
+</body></html>
